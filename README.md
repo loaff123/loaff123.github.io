@@ -17,7 +17,7 @@ Open `index.html` in a modern browser. The site uses plain HTML, CSS and JavaScr
 
 I keep the project descriptions and source links in `projects.js`. The interactive examples are in `notes.js`. Drag the drawing on the home page or use the arrow keys to rotate it. Press Home to reset it. The geometry is in `figure.js`.
 
-The project images show the linked demos. The three technical illustrations are SVGs. The local Geist and Geist Mono fonts are distributed under the [SIL Open Font License](assets/fonts/geist-LICENSE.txt) with [a separate copy for Geist Mono](assets/fonts/geist-mono-LICENSE.txt). I use AI coding tools in development and testing.
+The project images show the linked demos. The three technical illustrations are SVGs. The local Geist and Geist Mono fonts are distributed under the [SIL Open Font License](assets/fonts/geist-LICENSE.txt) with [a separate copy for Geist Mono](assets/fonts/geist-mono-LICENSE.txt).
 
 ## 简体中文
 
@@ -32,4 +32,4 @@ The project images show the linked demos. The three technical illustrations are 
 
 项目介绍和源码链接在 `projects.js`，交互示例在 `notes.js`。拖动首页图形或按方向键旋转，按 Home 复位。几何绘制代码在 `figure.js`。
 
-项目图片取自对应的演示，三张技术插图用 SVG 绘制。Geist 和 Geist Mono 字体的许可文件在 `assets/fonts`。我会在开发和测试中使用 AI 编程工具。
+项目图片取自对应的演示，三张技术插图用 SVG 绘制。Geist 和 Geist Mono 字体的许可文件在 `assets/fonts`。
