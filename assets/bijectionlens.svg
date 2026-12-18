@@ -1,0 +1,20 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bead" cx=".34" cy=".2" r=".87">
+      <stop stop-color="#fff9df"/><stop offset=".55" stop-color="#ffac42"/><stop offset="1" stop-color="#de4810"/>
+    </radialGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#a9743155"/></pattern>
+    <g id="pair">
+      <path fill="none" stroke="#59381b" stroke-width="3" d="M150 96C314 96 326 324 490 324"/>
+      <circle cx="150" cy="96" r="37" fill="url(#bead)"/>
+      <circle cx="490" cy="324" r="37" fill="url(#bead)"/>
+    </g>
+  </defs>
+  <path fill="#f8dfb2" d="M0 0h640v420H0z"/>
+  <path fill="url(#dots)" d="M0 0h640v420H0z"/>
+  <path fill="none" stroke-dasharray="6 7" stroke="#ac8550" stroke-width="2" d="M150 96H490M150 324H490M150 210H490"/>
+  <use href="#pair"/><use href="#pair" transform="translate(640 0) scale(-1 1)"/>
+  <path fill="none" stroke="#f8dfb2" stroke-width="15" d="M150 210H490"/>
+  <path fill="none" stroke="#59381b" stroke-width="3" d="M150 210H490"/>
+  <circle cx="150" cy="210" r="37" fill="url(#bead)"/><circle cx="490" cy="210" r="37" fill="url(#bead)"/>
+</svg>

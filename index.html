@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siyan Zhao — Software &amp; interactive work</title>
+  <meta name="description" content="Siyan Zhao in Melbourne. Explore tools for testing SQL and scientific code, try small business apps and step inside interactive 3D scenes.">
+  <meta name="theme-color" content="#f9f8f3">
+  <meta property="og:title" content="Siyan Zhao — Software &amp; interactive work">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loaff123.github.io/">
+  <meta property="og:image" content="https://loaff123.github.io/assets/preview.png">
+  <meta property="og:image:alt" content="Siyan Zhao's personal site with an orange wireframe trefoil knot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="A mechanical watch in seven pieces, one row that changes a SQL result, and six fixes merged upstream.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="notes.css">
+  <script defer src="notes.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="figure.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="m5 9-3 3 3 3m14-6 3 3-3 3M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M12 2v20"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.8.6 12.1c0 5 3.2 9.3 7.8 10.8.5.1.7-.2.7-.5v-2.1c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.4.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.1 11.1 0 0 1 5.7 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3c0 .3.2.6.8.5a11.35 11.35 0 0 0 7.6-10.8C23.4 5.8 18.3.7 12 .7Z"/></symbol>
+  </svg>
+  <a class="skip" href="#work" data-zh="跳到作品">Skip to work</a>
+  <header class="frame">
+    <a class="brand" href="#top" aria-label="Siyan Zhao"><img src="assets/mark.svg" width="36" height="30" alt="">Siyan Zhao</a>
+    <nav id="nav" aria-label="Site">
+      <a href="#work" data-zh="作品">Work</a>
+      <a href="#open-source" data-zh="开源贡献">Open source</a>
+      <a href="#notes" data-zh="技术笔记">Notes</a>
+      <a href="#about" data-zh="关于我">About</a>
+    </nav>
+    <div class="utilities">
+      <button id="language"><svg class="icon"><use href="#globe"/></svg><span data-zh="EN">中文</span></button>
+      <a href="https://github.com/loaff123" aria-label="GitHub"><svg class="icon github"><use href="#git"/></svg><span>GitHub</span><svg class="icon small"><use href="#external"/></svg></a>
+      <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <div class="location mono"><i></i><span data-zh="澳大利亚 · 墨尔本">Melbourne, AU</span><span class="rule"></span><time id="local-time"></time></div>
+        <h1 id="name">Siyan Zhao<span>.</span></h1>
+        <p data-zh="我写工具检查 SQL 查询和科学计算结果，也做小企业应用、游戏和交互式 3D 场景。">I build tools to check SQL queries and scientific code. I also make small business apps, games and interactive 3D scenes.</p>
+        <div class="actions">
+          <a class="pill dark" href="#work"><span data-zh="浏览作品">Explore work</span><svg class="icon"><use href="#down"/></svg></a>
+          <a class="pill" href="resume.html" data-resume><span data-zh="查看简历">Résumé</span><svg class="icon"><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <figure id="figure">
+        <div class="plot">
+          <i></i><i></i><i></i><i></i>
+          <canvas id="knot" tabindex="0" aria-label="Trefoil knot. Drag or use the arrow keys to rotate.">Trefoil knot</canvas>
+        </div>
+        <figcaption class="mono">
+          <span aria-live="polite" id="figure-name">Fig. 01 &nbsp; Trefoil knot</span>
+          <span class="hint"><svg class="icon"><use href="#drag"/></svg><span data-zh="拖动旋转">Drag to rotate</span></span>
+          <div class="pager">
+            <button aria-label="Previous shape"><svg class="icon flip"><use href="#arrow"/></svg></button>
+            <button aria-label="Next shape"><svg class="icon"><use href="#arrow"/></svg></button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="work" class="section">
+      <div class="section-heading">
+        <h2 data-zh="精选作品">Selected work</h2>
+        <div class="tabs" role="group" aria-label="Project category">
+          <button data-filter="all" aria-pressed="true" data-zh="全部">All</button>
+          <button data-filter="tools" aria-pressed="false" data-zh="研究工具">Research tools</button>
+          <button data-filter="business" aria-pressed="false" data-zh="商业应用">Business apps</button>
+          <button data-filter="creative" aria-pressed="false" data-zh="创意项目">Creative coding</button>
+        </div>
+      </div>
+      <div id="category-info" hidden></div>
+      <div id="gallery"></div>
+      <noscript><p>Explore my <a href="https://loaff123.github.io/listwell/showcase/">business demos</a>, <a href="https://loaff123.github.io/calibre-01/">mechanical watch</a> and <a href="https://github.com/loaff123">open-source projects</a>. Enable JavaScript for all projects and interactive notes.</p></noscript>
+      <div class="more"><button id="expand" class="pill" aria-controls="gallery" aria-expanded="false"></button></div>
+    </section>
+    <section id="open-source" class="section">
+      <div class="section-heading"><h2 data-zh="开源贡献">Open source</h2><span class="mono" data-zh="6 个项目已合并我的修复">6 merged pull requests</span></div>
+      <div class="fix">
+        <div class="graph">
+          <svg viewBox="0 0 320 180" role="img" aria-label="Three weighted edges">
+            <path d="M160 25 50 146H270Z" fill="none" stroke="currentColor" stroke-width="2.3"/>
+            <g fill="currentColor"><circle cx="160" cy="25" r="10"/><circle cx="50" cy="146" r="10"/><circle cx="270" cy="146" r="10"/></g>
+            <g class="labels" text-anchor="middle"><text x="105" y="91">0.25</text><text x="215" y="91">0.50</text><text x="160" y="152">0.75</text></g>
+          </svg>
+          <div class="comparison">
+            <div><button data-state="before" aria-pressed="false" data-zh="修复前">Before</button><button data-state="after" aria-pressed="true" data-zh="修复后">After</button></div>
+            <output id="sum">Σ = 1.50</output>
+          </div>
+        </div>
+        <div>
+          <div class="mono">NetworKit &nbsp; / &nbsp; #1533</div>
+          <h3 data-zh="三条边，权重全丢了">Three edges, zero weight</h3>
+          <p data-zh="导入稀疏矩阵时，三条边都在，权重之和却从 1.50 变成了 0。导入器把小数权重当成了整数下标。我让它保留原始权重，并为两种导入方式补上了回归测试。">All three edges survived a sparse matrix import, but their weights summed to zero. The importer treated fractional weights as integer indices. I kept the original weights and added regression tests for both import paths.</p>
+          <a class="link" href="https://github.com/networkit/networkit/pull/1533"><span data-zh="查看已合并的改动">Read the merged patch</span><svg class="icon"><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <div class="rows" id="pulls"></div>
+    </section>
+    <section id="notes" class="section">
+      <div class="section-heading"><h2 data-zh="交互式技术笔记">Interactive notes</h2><span class="mono" data-zh="可在浏览器中直接试验">Run in your browser</span></div>
+      <div id="experiments"></div>
+      <h3 id="research-tools" class="other" data-zh="更多研究工具">More research tools</h3>
+      <div class="rows" id="research"></div>
+    </section>
+    <section id="about" class="section">
+      <div class="about-text">
+        <h2 data-zh="关于我">About me</h2>
+        <p data-zh="我住在墨尔本。我在墨尔本大学就读过商学学士和信息技术硕士课程。">I live in Melbourne, Australia. I studied for a Bachelor of Commerce and a Master of Information Technology at the University of Melbourne.</p>
+        <p data-zh="我喜欢把问题缩小到一个能复现的例子。有时一行数据、一个小数或一条重复记录，就能说明结果为什么不对。">I like finding the smallest example that explains a wrong answer. Sometimes it takes one row, a fraction or a repeated key.</p>
+        <p data-zh="我会在开发和测试中使用 AI 编程工具。这里附上了代码、测试和示例，方便你自己验证结果。">I use AI coding tools in development and testing. I link to the code, tests and examples so you can check the results.</p>
+      </div>
+      <div class="contact">
+        <h3 data-zh="联系与简历">Contact &amp; résumé</h3>
+        <p data-zh="想讨论某个项目或反馈问题，可以在对应的 GitHub 仓库开一个 Issue，附上简短示例。请勿发布个人信息或客户数据。">For a project question or a bug, open an issue in the relevant GitHub repository with a small example. Please leave out personal or client data.</p>
+        <div class="actions">
+          <a class="link" href="https://github.com/loaff123">GitHub <svg class="icon"><use href="#external"/></svg></a>
+          <a class="link" data-resume href="resume.html"><span data-zh="可打印简历">Printable résumé</span><svg class="icon"><use href="#external"/></svg></a>
+        </div>
+        <a data-business class="link" href="/listwell/showcase/"><span data-zh="中英文商业应用作品集">Business app portfolio</span><svg class="icon"><use href="#external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <span>© Siyan Zhao</span><a href="https://github.com/loaff123/loaff123.github.io" data-zh="本站源码">Website source</a>
+    <a href="#top"><span data-zh="返回顶部">Back to top</span><svg class="icon up"><use href="#down"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="note-title">
+    <button id="close" aria-label="Close"><svg class="icon"><use href="#plus"/></svg></button>
+    <div id="note"></div>
+  </dialog>
+</body>
+</html>
