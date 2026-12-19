@@ -120,6 +120,9 @@ details li span{color:var(--muted)}
 #about>img{grid-row:span 2;align-self:center;width:100%;height:auto;border-radius:26px}
 #about h2{align-self:end}
 #about p{max-width:58ch;font-size:20px;margin-bottom:15px}
+#contact{margin-top:18px;border-top:1px solid var(--line);padding-top:22px;font-size:22px;letter-spacing:-.025em}
+#about address.links{font-style:normal;margin-top:4px;row-gap:2px}
+#about address a{min-width:0;max-width:100%;overflow-wrap:anywhere;min-height:44px}
 footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:14px}
 body:has(dialog[open]){overflow:hidden}
 dialog{border:none;box-shadow:0 20px 96px #13182840;padding:36px;border-radius:26px;width:min(680px,94vw);max-height:89dvh;overscroll-behavior:contain}
