@@ -84,7 +84,7 @@ h2:lang(zh),h3:lang(zh){letter-spacing:-.018em;font-weight:610;line-height:1.33}
 .selected .project-content{flex:1}
 .selected .project h3{font-size:25px}
 .selected .evidence{display:none}
-.selected #project-Tideland-NestedOS img{width:123%;height:123%;object-position:top left}
+.selected #project-Tideland-NestedOS .art :is(img,video){width:123%;height:123%;object-position:top left}
 .selected .project-content p{margin:9px 0 12px}
 .selected .links{margin-top:auto}
 .selected .art{display:grid;place-items:center;width:100%;aspect-ratio:1.69;overflow:hidden;border-radius:16px;position:relative;margin-bottom:16px;background:var(--fog)}
@@ -329,7 +329,7 @@ dialog form button{background:var(--fog);border-radius:50%;display:grid;place-it
   .hero .button:active,.stepper button:active{transform:scale(.975)}
   .art img{transition:transform .48s var(--settle)}
   .stepper button{transition:background-color .2s,transform .2s var(--settle)}
-  .selected .art img.arriving,.graph>svg.arriving{
+  .selected .art.arriving,.graph>svg.arriving{
     animation:reveal-art .78s var(--settle);
   }
   #cost{--feedback:#00714b}
@@ -340,7 +340,7 @@ dialog form button{background:var(--fog);border-radius:50%;display:grid;place-it
   @media (hover:hover) and (pointer:fine){
     .hero .button:hover{box-shadow:0 6px 19px #005fc024}
     .hero .button:hover:not(:active){transform:translateY(-1px)}
-    .art:not(.map):hover img{transform:scale(1.022)}
+    .art:not(.map):not(:has(.preview)):hover img{transform:scale(1.022)}
   }
 }
 @keyframes spectrum{

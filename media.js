@@ -47,12 +47,16 @@
   });
   for (const video of covers) {
     const box = video.closest('.screen,.art,.showcase');
+    const featured = video.hasAttribute('data-feature-clip');
+    const enabled = () => !featured || !!box.closest('#work.selected');
     const button = box.querySelector('.try-clip');
     box.addEventListener('pointerenter',event=>{
       if (!fine.matches || event.pointerType==='touch' || !motion.matches || navigator.connection?.saveData) return;
-      if (!video.dataset.clip || active?.video===video) return;
+      if (!enabled() || !video.dataset.clip || active?.video===video) return;
       clearTimeout(pending);
-      pending=setTimeout(()=>preview(video,button),300);
+      pending=setTimeout(()=>{
+        if (enabled() && box.matches(':hover')) preview(video,button);
+      },featured ? 250 : 300);
     });
     box.addEventListener('pointerleave',()=>{
       clearTimeout(pending);
@@ -62,8 +66,14 @@
       button.hidden=!video.dataset.clip;
       button.addEventListener('click',()=>active?.video===video ? stopClip() : preview(video,button,true));
     }
+    video.addEventListener('error',()=>{ if(active?.video===video) stopClip(); });
     offscreen?.observe(video);
   }
+  // Changing view can move a card without a pointerleave event.
+  const work=$('#work');
+  new MutationObserver(()=>{
+    if (!work.classList.contains('selected') && active?.video.hasAttribute('data-feature-clip')) stopClip();
+  }).observe(work,{attributes:true,attributeFilter:['class']});
   motion.addEventListener('change',stopClip);
   document.addEventListener('visibilitychange',()=>{if (document.hidden) stopClip();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape') stopClip();});

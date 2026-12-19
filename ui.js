@@ -140,7 +140,7 @@
         reveal.unobserve(entry.target);
       }
     });
-    for(const image of all('[data-featured] .art img,.graph>svg')) reveal.observe(image);
+    for(const image of all('[data-featured] .art,.graph>svg')) reveal.observe(image);
     for(const output of all('#cost,#sum')) {
       new MutationObserver(()=>output.classList.add('changed')).observe(output,{childList:true});
       output.addEventListener('animationend',()=>output.classList.remove('changed'));
