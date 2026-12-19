@@ -1,0 +1,241 @@
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const all = s => Array.from(document.querySelectorAll(s));
+  const zh = document.documentElement.lang.startsWith('zh');
+  const t = (en,cn) => zh ? cn : en;
+  const ordinary = e => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const cinema = $('#cinema'), audio = $('#audio'), mini = $('#mini');
+  const covers = all('.preview');
+  let pending, active;
+  const sleeve=$('#sleeve'), lyric=$('#lyric');
+
+  // The posters remain ordinary links. Attach a silent source only on intent.
+  function stopClip() {
+    clearTimeout(pending);
+    if (!active) return;
+    const {video,button} = active;
+    active = null;
+    video.pause();
+    video.classList.remove('show');
+    if (button) {
+      button.setAttribute('aria-pressed','false');
+      button.textContent = t('Preview','预览');
+    }
+  }
+  function preview(video,button,manual) {
+    stopClip();
+    if (document.hidden || cinema.open || (!manual && !audio.paused && sleeve.contains(video))) return;
+    const request = active = {video,button,manual};
+    video.muted = true;
+    if (video.getAttribute('src')!==video.dataset.clip) video.src=video.dataset.clip;
+    else video.currentTime=0;
+    video.play().then(()=>{
+      if (active!==request) return;
+      video.classList.add('show');
+      if (button) {
+        button.setAttribute('aria-pressed','true');
+        button.textContent=t('Stop','停止');
+      }
+    }).catch(()=>{ if (active===request) stopClip(); });
+  }
+  const offscreen = window.IntersectionObserver && new IntersectionObserver(entries=>{
+    if (entries.some(e=>!e.isIntersecting && active?.video===e.target)) stopClip();
+  });
+  for (const video of covers) {
+    const box = video.closest('.screen,.art');
+    const button = box.querySelector('.try-clip');
+    box.addEventListener('pointerenter',e=>{
+      if (!fine.matches || e.pointerType==='touch' || !motion.matches || navigator.connection?.saveData) return;
+      clearTimeout(pending);
+      pending=setTimeout(()=>preview(video,button,false),300);
+    });
+    box.addEventListener('pointerleave',()=>{
+      clearTimeout(pending);
+      if (active?.video===video && !active.manual) stopClip();
+    });
+    if (button) {
+      button.hidden=false;
+      button.addEventListener('click',()=>active?.video===video ? stopClip() : preview(video,button,true));
+    }
+    offscreen?.observe(video);
+  }
+  motion.addEventListener('change',stopClip);
+  document.addEventListener('visibilitychange',()=>{if (document.hidden) stopClip();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') stopClip();});
+
+  // A single modal for local files and provider players. Always offer a direct link.
+  const frame = $('#screening'), links = $('#watch-links');
+  function alternate(href,label) {
+    const a=document.createElement('a');
+    a.href=href;
+    a.textContent=label+' ↗';
+    a.target='_blank';
+    a.rel='noopener';
+    links.append(a);
+  }
+  function watch(anchor) {
+    stopClip();
+    audio.pause();
+    const {title,youtube,bili,part}=anchor.dataset;
+    $('#film-name').textContent=title;
+    links.replaceChildren();
+    const yt='https://www.youtube.com/watch?v='+youtube;
+    const bv=bili && 'https://www.bilibili.com/video/'+bili+'/?p='+part;
+    const local=anchor.getAttribute('href').startsWith('media/');
+    const player=document.createElement(local?'video':'iframe');
+    if (local) {
+      player.controls=true;
+      player.playsInline=true;
+      player.poster=anchor.querySelector('img').src;
+      player.src=anchor.href;
+      player.setAttribute('aria-label',title);
+    } else {
+      player.title=title;
+      player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen=true;
+      player.referrerPolicy='strict-origin-when-cross-origin';
+      player.src=zh && bv
+        ? 'https://player.bilibili.com/player.html?bvid='+bili+'&p='+part+'&danmaku=0&autoplay=1'
+        : 'https://www.youtube-nocookie.com/embed/'+youtube+'?playsinline=1&autoplay=1&rel=0';
+    }
+    if (zh && bv) alternate(bv,'哔哩哔哩');
+    alternate(yt,'YouTube');
+    if (!zh && bv) alternate(bv,'Bilibili');
+    frame.replaceChildren(player);
+    cinema.showModal();
+    if (local) player.play().catch(()=>{}); // Native controls remain available.
+  }
+  if (cinema.showModal) for (const a of all('[data-watch]')) {
+    if (location.protocol==='file:' && !a.getAttribute('href').startsWith('media/')) continue;
+    a.setAttribute('aria-haspopup','dialog');
+    a.addEventListener('click',e=>{
+      if (!ordinary(e)) return;
+      e.preventDefault();
+      watch(a);
+    });
+  }
+  cinema.addEventListener('close',()=>{
+    frame.querySelector('video')?.pause();
+    frame.replaceChildren();
+  });
+  cinema.addEventListener('click',e=>{
+    if (e.target!==cinema) return;
+    const r=cinema.getBoundingClientRect();
+    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) cinema.close();
+  });
+
+  // Keep the main and compact controls in sync with one audio element.
+  const songs=all('[data-song]'), seek=$('#position');
+  let cues=[];
+  let index=0, away=false, engaged=false, seeking=false;
+  const format=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+  const label=(name,value)=>all('[data-action="'+name+'"]').forEach(b=>b.setAttribute('aria-label',value));
+  function sync() {
+    const playing=!audio.paused && !audio.ended;
+    document.body.classList.toggle('listening',playing);
+    label('play',(playing?t('Pause','暂停'):t('Play','播放'))+' · '+songs[index].dataset.title);
+    if (!away && !playing) engaged=false;
+    mini.hidden=!(away && engaged);
+  }
+  function progress(position=audio.currentTime) {
+    const line=cues.findLast(([time])=>time<=position)?.[1] || '';
+    if (lyric.textContent!==line) lyric.textContent=line;
+    seek.value=position;
+    seek.style.setProperty('--played',(100*Number(seek.value)/Number(seek.max))+'%');
+    $('#elapsed').textContent=format(position);
+    seek.setAttribute('aria-valuetext',format(position)+' / '+$('#duration').textContent);
+  }
+  function select(i) {
+    index=(i+songs.length)%songs.length;
+    const a=songs[index], mv=a.nextElementSibling;
+    for(const item of songs) {
+      if(item===a) item.setAttribute('aria-current','true');
+      else item.removeAttribute('aria-current');
+    }
+    stopClip();
+    const pic=sleeve.querySelector('img'), clip=sleeve.querySelector('video');
+    const poster=a.dataset.art+'-still.webp';
+    if (pic.getAttribute('src')!==poster) pic.src=poster;
+    clip.dataset.clip=a.dataset.art+'-preview.mp4';
+    for (const key of ['href','aria-label','data-title','data-youtube','data-bili','data-part']) {
+      if (mv.hasAttribute(key)) sleeve.setAttribute(key,mv.getAttribute(key));
+      else sleeve.removeAttribute(key);
+    }
+    $('#song-index').textContent=[index+1,songs.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+    $('#mini img').src=a.querySelector('img').src;
+    $('#mini span').textContent=a.dataset.title;
+    cues=JSON.parse(a.dataset.lyrics);
+    seek.max=a.dataset.seconds;
+    $('#duration').textContent=format(+seek.max);
+    progress(0);
+    sync();
+  }
+  function start() {
+    stopClip();
+    const song=songs[index];
+    $('#media-error').hidden=true;
+    if (audio.src!==song.href || audio.error) audio.src=song.href;
+    audio.play().catch(error=>{
+      if(error.name!=='AbortError') $('#media-error').hidden=false;
+      sync();
+    });
+  }
+  function toggle() {if (audio.paused) start(); else audio.pause();}
+  const change=n=>{select(n);start();};
+  songs.forEach((a,i)=>{
+    a.setAttribute('aria-label',t('Play or pause','播放或暂停')+' · '+a.dataset.title);
+    a.addEventListener('click',e=>{
+      if (!ordinary(e)) return;
+      e.preventDefault();
+      if(index===i) toggle();
+      else change(i);
+    });
+  });
+  const actions={play:toggle,prev:()=>change(index-1),next:()=>change(index+1),mute:()=>{
+    audio.muted=!audio.muted;
+    document.body.classList.toggle('quiet',audio.muted);
+    label('mute',audio.muted?t('Unmute','取消静音'):t('Mute','静音'));
+  }};
+  all('[data-action]').forEach(btn=>btn.addEventListener('click',actions[btn.dataset.action]));
+  $('#stop-music').addEventListener('click',()=>{
+    engaged=false;
+    audio.pause();
+    audio.currentTime=0;
+    sync();
+  });
+  audio.addEventListener('playing',()=>{
+    engaged=true;
+    $('#player-state').textContent=t('Playing ','正在播放 ')+songs[index].dataset.title;
+    sync();
+  });
+  audio.addEventListener('pause',()=>{
+    $('#player-state').textContent='';
+    sync();
+  });
+  audio.addEventListener('ended',()=>{
+    if (index+1<songs.length) change(index+1);
+    else {engaged=false; sync();}
+  });
+  audio.addEventListener('loadedmetadata',()=>{
+    if (!Number.isFinite(audio.duration)) return;
+    seek.max=audio.duration;
+    $('#duration').textContent=format(Math.round(audio.duration));
+  });
+  audio.addEventListener('timeupdate',()=>{ if (!seeking) progress(); });
+  seek.addEventListener('input',()=>{seeking=true;progress(Number(seek.value));});
+  seek.addEventListener('change',()=>{
+    const position=Number(seek.value);
+    if (!audio.src) audio.src=songs[index].href;
+    audio.currentTime=position;
+    seeking=false;
+  });
+  seek.addEventListener('pointercancel',()=>{seeking=false;});
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{away=!entry.isIntersecting;sync();}).observe($('.transport'));
+  }
+  select(0);
+  $('.transport').hidden=false;
+})();

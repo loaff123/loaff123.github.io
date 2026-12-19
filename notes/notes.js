@@ -4,8 +4,6 @@
 
   const notes = {
     querywitness: {
-      name: 'QueryWitness',
-      title: ['One row, two counts', '只有一行，为什么两次计数不同？'],
       intro: [
         'One row gives me two answers, 0 and 1. The only value in the table is NULL. That’s enough to test whether I can replace COUNT(x) with COUNT(*).',
         '表里只有一行，唯一的值是 NULL。两种写法算出了 0 和 1。只靠这一行，我就能看出把 COUNT(x) 换成 COUNT(*) 会改变结果。'
@@ -14,13 +12,10 @@
         'QueryWitness looks for small SQLite databases where two queries disagree. This page models the two counts directly. One disagreement settles this rewrite, but a search that finds none cannot prove equivalence.',
         'QueryWitness 会在小型 SQLite 数据库中寻找让两条查询产生不同结果的反例。这里直接演示两种计数规则。一个反例就能推翻这次改写，但搜索没找到反例，也不能证明两条查询等价。'
       ],
-      evidence: 'benchmarks/v1/witnesses/count_nullable/fixture.sql',
       link: ['See the SQL fixture', '查看 SQL 反例'],
       mount: counts
     },
     bijectionlens: {
-      name: 'BijectionLens',
-      title: ['Which zero gets a partner?', '哪个数该和零配对？'],
       intro: [
         'At a tolerance of 0.8, I can pair 0.75 with either 0 or 1.5. If I take the first option, the next number has nowhere to go. Each value on the right can only be used once.',
         '容差设为 0.8 时，左边的 0.75 可以与右边的 0 或 1.5 配对。选了第一个，左边剩下的 0 就没有对象了。右边的每个数都只能用一次。'
@@ -29,13 +24,10 @@
         'For two values I can check both possible orders by hand. BijectionLens builds a graph of allowed pairs for larger lists. The tolerance is an absolute distance. A valid pairing need not be unique.',
         '只有两个数时，我可以手算两种排列。列表更长时，BijectionLens 会把允许的配对连成图，再找完整匹配。容差按绝对距离计算，满足条件的配对可能不止一种。'
       ],
-      evidence: 'README.md#L23-L54',
       link: ['Check the Python example', '查看 Python 示例'],
       mount: matching
     },
     joinwitness: {
-      name: 'JoinWitness',
-      title: ['How four orders add up to 510', '四笔订单怎么加出了 510？'],
       intro: [
         'Four orders total 250. After I add customer details with a left join, I get eight rows totalling 510. The order amounts never changed. Some of them got counted more than once.',
         '四笔订单合计 250。我用左连接补上客户资料，结果变成了八行，合计 510。订单金额没变，有的订单却被重复算了好几次。'
@@ -44,28 +36,33 @@
         'JoinWitness predicts these totals from the number of matches for each key. In this example I expect one customer record per order. Multiple matches can be intentional in a different report.',
         'JoinWitness 根据每个键的匹配次数预测行数和金额。这个例子里，我希望每笔订单只对应一条客户记录。换一份报表，一对多的匹配也可能正是需要的结果。'
       ],
-      evidence: 'README.md#L11-L50',
       link: ['Inspect both CSV tables', '查看两张 CSV 表'],
       mount: joins
     }
   };
 
-  window.renderNote = function renderNote(host, slug, zh = false) {
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = Object.keys(notes);
+    return;
+  }
+  window.renderNote = function renderNote(host, slug, zh, project) {
     const note = notes[slug];
     if (!Object.hasOwn(notes, slug)) return;
     const t = (en, cn) => zh ? cn : en;
-    const repo = 'https://github.com/loaff123/' + slug;
+    const {name, title, repo, example} = project;
     host.innerHTML = `<article class="notebook" lang="${t('en', 'zh-Hans')}">
-      <div class="nb-label">${note.name}</div>
-      <h2 id="note-title">${t(...note.title)}</h2>
+      <div class="nb-label"></div>
+      <h2 id="note-title"></h2>
       <p>${t(...note.intro)}</p>
       <div class="nb-demo"></div>
       <p class="nb-limit">${t(...note.limit)}</p>
       <div class="nb-links">
-        <a href="${repo}/blob/main/${note.evidence}" target="_blank" rel="noopener noreferrer">${t(...note.link)} <span aria-hidden="true">↗</span></a>
+        <a href="${example}" target="_blank" rel="noopener noreferrer">${t(...note.link)} <span aria-hidden="true">↗</span></a>
         <a href="${repo}" target="_blank" rel="noopener noreferrer">${t('Repository', '项目仓库')} <span aria-hidden="true">↗</span></a>
       </div>
     </article>`;
+    host.querySelector('.nb-label').textContent = name;
+    host.querySelector('#note-title').textContent = title;
     note.mount(host.querySelector('.nb-demo'), t);
   };
 

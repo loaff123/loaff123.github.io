@@ -1,35 +1,31 @@
 # Siyan Zhao
 
-[English](https://loaff123.github.io/) · [简体中文](https://loaff123.github.io/?lang=zh) · [Project résumé](https://loaff123.github.io/resume.html) · [项目简历](https://loaff123.github.io/resume.html#zh)
+[Website](https://loaff123.github.io/) · [简体中文](https://loaff123.github.io/zh.html) · [Résumé](https://loaff123.github.io/resume.html) · [项目简历](https://loaff123.github.io/resume.html#zh)
 
-One row containing `NULL` makes `COUNT(x)` return 0 and `COUNT(*)` return 1. I made a [small experiment](https://loaff123.github.io/#notes) so you can add rows and check each count yourself.
+Change the hours in the [Quoteleaf demo](https://loaff123.github.io/#project-quoteleaf) and the total updates on the page. I used fictional records for this and the other business apps.
 
-[![Siyan Zhao’s website with a wireframe trefoil knot](assets/preview.png)](https://loaff123.github.io/)
+[![Sunshower Harbor, the ShopScope dashboard and a Quoteleaf quote](assets/lineup.webp)](https://loaff123.github.io/)
 
-- [Open source](https://loaff123.github.io/#open-source) shows what changed in six merged patches. Toggle the NetworKit example to see what happened to three fractional weights during import.
-- [Research tools](https://loaff123.github.io/?category=tools#work) include a SQL counterexample, a numerical matching problem and a join that doubles the row count. The notes model these examples locally and link to their original tests and code.
-- [Business apps](https://loaff123.github.io/?category=business#work) use fictional records. Try preparing a quote, cleaning a contact list, reconciling invoices, writing an inspection report or checking stock.
-- [Creative work](https://loaff123.github.io/?category=creative#work) includes a mechanical watch, a fishing village, physics experiments and games.
+- Browse [all projects](https://loaff123.github.io/?category=all#work) for demos, worked examples and source code.
+- [Open source](https://loaff123.github.io/#open-source) shows how three edge weights disappeared during a graph import and what I changed to preserve them.
+- In the [interactive notes](https://loaff123.github.io/#notes), change rows in a table and see when SQL counts disagree.
+- Watch a [one-minute tour of Sunshower Harbor](https://loaff123.github.io/#films) or explore the 3D scene yourself.
+- [Music](https://loaff123.github.io/#music) has all three tracks from *Night Shift*, with timed lyrics for the first two.
 
-## Running the site
+### Running the site
 
-Open `index.html` in a modern browser. The site uses plain HTML, CSS and JavaScript. There is no build step. GitHub Pages serves the root of `main`. The linked projects run separately.
+GitHub Pages serves the static files at the root of `main`. Open `index.html` or `zh.html` to browse locally. For embedded video and seeking, serve this directory over HTTP with byte-range support. The linked apps run separately. The audio and video controls are in `media.js`, project filters in `ui.js`, and interactive examples in `notes/`.
 
-I keep the project descriptions and source links in `projects.js`. The interactive examples are in `notes.js`. Drag the drawing on the home page or use the arrow keys to rotate it. Press Home to reset it. The geometry is in `figure.js`.
-
-The project images show the linked demos. The three technical illustrations are SVGs. The local Geist and Geist Mono fonts are distributed under the [SIL Open Font License](assets/fonts/geist-LICENSE.txt) with [a separate copy for Geist Mono](assets/fonts/geist-mono-LICENSE.txt).
+Instrument credits are in the [music section](https://loaff123.github.io/#music). The local fonts include the SIL Open Font License for [Geist](assets/fonts/geist-LICENSE.txt) and [Geist Mono](assets/fonts/geist-mono-LICENSE.txt).
 
 ## 简体中文
 
-一张表只有一行，值为 `NULL`，这时 `COUNT(x)` 得到 0，`COUNT(*)` 得到 1。我把这个例子做成了[交互笔记](https://loaff123.github.io/?lang=zh#notes)，可以自己加几行数据看看。
+在 [Quoteleaf 报价示例](https://loaff123.github.io/zh.html#project-quoteleaf)里调整工时，页面会直接显示新的含税总价。我在这个例子和其他商业应用中都用了虚构数据。
 
-- [开源贡献](https://loaff123.github.io/?lang=zh#open-source)收录了六个已经合并的修复。切换 NetworKit 的修复前后状态，可以看到三条边的小数权重在导入时发生了什么变化。
-- [研究工具](https://loaff123.github.io/?lang=zh&category=tools#work)包括 SQL 反例、数值匹配和表连接检查。笔记在浏览器里模拟这些例子，并附上原始测试和代码。
-- [商业应用](https://loaff123.github.io/?lang=zh&category=business#work)使用虚构数据，可以试着做报价、整理联系人、核对收款、写检查报告或查看库存。
-- [创意作品](https://loaff123.github.io/?lang=zh&category=creative#work)包括机械表、海上渔村、物理实验和游戏。
+- [全部作品](https://loaff123.github.io/zh.html?category=all#work)中可以打开演示、查看示例或阅读源码。
+- [开源贡献](https://loaff123.github.io/zh.html#open-source)里可以对比修复前后的导入结果，看看三条边的权重是怎么丢失的。
+- [互动笔记](https://loaff123.github.io/zh.html#notes)里可以自己增减几行数据，观察两种 SQL 计数方式什么时候会得出不同结果。
+- [影像](https://loaff123.github.io/zh.html#films)里有一分钟的渔港漫游，也可以进入三维场景自己探索。
+- [音乐](https://loaff123.github.io/zh.html#music)收录了《夜班》的三首曲子，前两首带同步歌词。乐器采样来源和许可也列在这里。
 
-直接用现代浏览器打开 `index.html` 即可，无需构建。GitHub Pages 从 `main` 分支根目录发布，链接中的项目各自独立运行。
-
-项目介绍和源码链接在 `projects.js`，交互示例在 `notes.js`。拖动首页图形或按方向键旋转，按 Home 复位。几何绘制代码在 `figure.js`。
-
-项目图片取自对应的演示，三张技术插图用 SVG 绘制。Geist 和 Geist Mono 字体的许可文件在 `assets/fonts`。
+GitHub Pages 从 `main` 分支的根目录发布静态文件。直接打开 `zh.html` 可以浏览中文版。本地测试嵌入视频和拖动播放进度时，请使用支持分段请求的 HTTP 服务器。各个应用独立运行。音视频播放逻辑在 `media.js`，作品筛选在 `ui.js`，互动示例在 `notes/`。字体许可文件在 `assets/fonts/`。

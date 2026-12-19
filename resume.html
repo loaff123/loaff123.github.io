@@ -94,7 +94,7 @@
 </head>
 <body>
   <nav>
-    <a id="back" href="./">
+    <a id="back" href="./index.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
       <span class="en">Portfolio</span><span class="zh">返回主页</span>
     </a>
@@ -193,7 +193,7 @@
       const chinese = location.hash === '#zh';
       document.documentElement.lang = chinese ? 'zh-Hans' : 'en-AU';
       document.title = chinese ? 'Siyan Zhao — 项目简历' : 'Siyan Zhao — Project résumé';
-      document.getElementById('back').setAttribute('href', chinese ? './#zh' : './');
+      document.getElementById('back').setAttribute('href', chinese ? './zh.html' : './index.html');
     }
     document.getElementById('language').addEventListener('click', () => {
       location.hash = location.hash === '#zh' ? '' : 'zh';

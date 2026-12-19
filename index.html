@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Siyan Zhao — Software &amp; interactive work</title>
-  <meta name="description" content="Siyan Zhao in Melbourne. Explore tools for testing SQL and scientific code, try small business apps and step inside interactive 3D scenes.">
-  <meta name="theme-color" content="#f9f8f3">
-  <meta property="og:title" content="Siyan Zhao — Software &amp; interactive work">
+  <title>Siyan Zhao — Software developer in Melbourne</title>
+  <meta name="description" content="I’m a software developer in Melbourne. I build business apps, contribute to open source and create interactive 3D scenes.">
+  <link rel="canonical" href="https://loaff123.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://loaff123.github.io/">
-  <meta property="og:image" content="https://loaff123.github.io/assets/preview.png">
-  <meta property="og:image:alt" content="Siyan Zhao's personal site with an orange wireframe trefoil knot">
+  <meta property="og:title" content="Siyan Zhao — Software developer in Melbourne">
+  <meta property="og:description" content="I’m a software developer in Melbourne. I build business apps, contribute to open source and create interactive 3D scenes.">
+  <meta property="og:image" content="https://loaff123.github.io/assets/preview.png?v=3">
+  <meta property="og:image:alt" content="Sunshower Harbor, the ShopScope dashboard and a Quoteleaf quote shown across three screens.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:description" content="A mechanical watch in seven pieces, one row that changes a SQL result, and six fixes merged upstream.">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
+  <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="notes.css">
-  <script defer src="notes.js"></script>
-  <script defer src="projects.js"></script>
-  <script defer src="figure.js"></script>
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="media.css">
+  <script defer src="ui.js"></script>
+  <script defer src="media.js"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,117 +32,390 @@
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></symbol>
     <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.7.7.6 5.8.6 12.1c0 5 3.2 9.3 7.8 10.8.5.1.7-.2.7-.5v-2.1c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.4.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.1 11.1 0 0 1 5.7 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3c0 .3.2.6.8.5a11.35 11.35 0 0 0 7.6-10.8C23.4 5.8 18.3.7 12 .7Z"/></symbol>
   </svg>
-  <a class="skip" href="#work" data-zh="跳到作品">Skip to work</a>
-  <header class="frame">
-    <a class="brand" href="#top" aria-label="Siyan Zhao"><img src="assets/mark.svg" width="36" height="30" alt="">Siyan Zhao</a>
-    <nav id="nav" aria-label="Site">
-      <a href="#work" data-zh="作品">Work</a>
-      <a href="#open-source" data-zh="开源贡献">Open source</a>
-      <a href="#notes" data-zh="技术笔记">Notes</a>
-      <a href="#about" data-zh="关于我">About</a>
-    </nav>
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="bar"><div class="wrapper topbar">
+    <a class="identity" href="#top" aria-label="Siyan Zhao home"><img src="assets/mark.svg" alt="" width="32" height="25"></a>
+    <nav id="nav" aria-label="Main"><a class="" href="#work">Projects</a><a class="" href="#open-source">Open source</a><a class="" href="#films">Films</a><a class="" href="#music">Music</a><a class="" href="#notes">Notes</a><a class="" href="#about">About</a></nav>
     <div class="utilities">
-      <button id="language"><svg class="icon"><use href="#globe"/></svg><span data-zh="EN">中文</span></button>
-      <a href="https://github.com/loaff123" aria-label="GitHub"><svg class="icon github"><use href="#git"/></svg><span>GitHub</span><svg class="icon small"><use href="#external"/></svg></a>
-      <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+      <a lang="zh-Hans" href="zh.html" id="language"><svg aria-hidden="true" class="icon"><use href="#globe"/></svg>中文</a>
+      <a aria-label="GitHub" href="https://github.com/loaff123"><svg aria-hidden="true" class="icon"><use href="#git"/></svg><span>GitHub</span></a>
+      <button id="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button>
     </div>
-  </header>
-  <main class="frame">
+  </div></header>
+  <main>
     <section class="hero" aria-labelledby="name">
-      <div class="intro">
-        <div class="location mono"><i></i><span data-zh="澳大利亚 · 墨尔本">Melbourne, AU</span><span class="rule"></span><time id="local-time"></time></div>
-        <h1 id="name">Siyan Zhao<span>.</span></h1>
-        <p data-zh="我写工具检查 SQL 查询和科学计算结果，也做小企业应用、游戏和交互式 3D 场景。">I build tools to check SQL queries and scientific code. I also make small business apps, games and interactive 3D scenes.</p>
-        <div class="actions">
-          <a class="pill dark" href="#work"><span data-zh="浏览作品">Explore work</span><svg class="icon"><use href="#down"/></svg></a>
-          <a class="pill" href="resume.html" data-resume><span data-zh="查看简历">Résumé</span><svg class="icon"><use href="#external"/></svg></a>
-        </div>
+      <h1 id="name">Siyan Zhao</h1>
+      <p>I’m a software developer in Melbourne. I build business apps, contribute to open source and create interactive 3D scenes.</p>
+      <div class="hero-links">
+        <a class="button primary" href="#work">View projects</a>
+        <a class="button" href="resume.html">View résumé</a>
       </div>
-      <figure id="figure">
-        <div class="plot">
-          <i></i><i></i><i></i><i></i>
-          <canvas id="knot" tabindex="0" aria-label="Trefoil knot. Drag or use the arrow keys to rotate.">Trefoil knot</canvas>
-        </div>
-        <figcaption class="mono">
-          <span aria-live="polite" id="figure-name">Fig. 01 &nbsp; Trefoil knot</span>
-          <span class="hint"><svg class="icon"><use href="#drag"/></svg><span data-zh="拖动旋转">Drag to rotate</span></span>
-          <div class="pager">
-            <button aria-label="Previous shape"><svg class="icon flip"><use href="#arrow"/></svg></button>
-            <button aria-label="Next shape"><svg class="icon"><use href="#arrow"/></svg></button>
+      <figure><img src="assets/lineup.webp" width="1942" height="809" fetchpriority="high" alt="Sunshower Harbor, the ShopScope dashboard and a Quoteleaf quote shown across three screens."></figure>
+    </section>
+    <section id="work" class="band" aria-labelledby="work-title">
+      <div class="wrapper">
+        <div class="section-head">
+          <h2 id="work-title">Projects</h2>
+          <div class="filters" role="group" aria-label="Show projects" hidden>
+            <button data-filter="featured" aria-pressed="true">Featured</button><button data-filter="business" aria-pressed="false">Business apps</button><button data-filter="tools" aria-pressed="false">Research tools</button><button data-filter="creative" aria-pressed="false">Creative coding</button><button data-filter="all" aria-pressed="false">All (22)</button>
           </div>
-        </figcaption>
-      </figure>
-    </section>
-    <section id="work" class="section">
-      <div class="section-heading">
-        <h2 data-zh="精选作品">Selected work</h2>
-        <div class="tabs" role="group" aria-label="Project category">
-          <button data-filter="all" aria-pressed="true" data-zh="全部">All</button>
-          <button data-filter="tools" aria-pressed="false" data-zh="研究工具">Research tools</button>
-          <button data-filter="business" aria-pressed="false" data-zh="商业应用">Business apps</button>
-          <button data-filter="creative" aria-pressed="false" data-zh="创意项目">Creative coding</button>
+          <select id="compact-filter" aria-label="Show projects" hidden>
+            <option value="featured">Featured</option><option value="business">Business apps</option><option value="tools">Research tools</option><option value="creative">Creative coding</option><option value="all">All (22)</option>
+          </select>
         </div>
+        <p role="status" id="count" class="sr-only"></p>
+        <div id="gallery"><article data-category="business" id="project-shopscope" class="project business illustrated" data-featured>
+      <div class="project-content">
+        <h3>ShopScope</h3>
+        <p>Track sales, returns and which products need restocking.</p>
+        <div class="links"><a class="textlink" href="https://loaff123.github.io/shopscope/" aria-label="Open demo · ShopScope">Open demo<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/shopscope" aria-label="Source code · ShopScope">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
       </div>
-      <div id="category-info" hidden></div>
-      <div id="gallery"></div>
-      <noscript><p>Explore my <a href="https://loaff123.github.io/listwell/showcase/">business demos</a>, <a href="https://loaff123.github.io/calibre-01/">mechanical watch</a> and <a href="https://github.com/loaff123">open-source projects</a>. Enable JavaScript for all projects and interactive notes.</p></noscript>
-      <div class="more"><button id="expand" class="pill" aria-controls="gallery" aria-expanded="false"></button></div>
+      <a class="art" href="https://loaff123.github.io/shopscope/" aria-label="Open demo · ShopScope" tabindex="-1"><img loading="lazy" decoding="async" src="assets/shopscope.webp" alt=""></a>
+    </article><article data-category="business" id="project-quoteleaf" class="project business illustrated" data-featured>
+      <div class="project-content">
+        <h3>Quoteleaf</h3>
+        <p>Build a client quote while keeping costs and margins private.</p>
+        <div class="links"><a class="textlink" href="https://loaff123.github.io/quoteleaf/" aria-label="Open demo · Quoteleaf">Open demo<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/quoteleaf" aria-label="Source code · Quoteleaf">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <div class="quote-preview">
+      <div class="receipt">
+        <img loading="lazy" alt="" width="125" height="88" src="assets/sprig.svg">
+        <b>Fern &amp; Field</b>
+        <p>Sample garden quote</p>
+        <div class="hours"><span>Hedge trimming</span>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Remove one hour" hidden>−</button>
+          <span id="hours">3 hr</span>
+          <button type="button" data-step="1" aria-label="Add one hour" hidden>+</button></div>
+        </div>
+        <div class="quote-total">Total incl. tax <output data-totals="57998,66880,75763,84645,93528,102410,111293,120175" id="cost">A$757.63</output></div>
+      </div>
+    </div>
+    </article><article data-category="tools" id="project-querywitness" class="project tools illustrated" data-featured>
+      <div class="project-content">
+        <h3>QueryWitness</h3>
+        <p>See why two SQL queries count the same row differently.</p>
+        <div class="links"><a class="textlink" href="https://github.com/loaff123/querywitness/blob/main/benchmarks/v1/witnesses/count_nullable/fixture.sql" aria-label="Try example · QueryWitness" data-note="querywitness">View example files<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/querywitness" aria-label="Source code · QueryWitness">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://github.com/loaff123/querywitness/blob/main/benchmarks/v1/witnesses/count_nullable/fixture.sql" aria-label="Try example · QueryWitness" tabindex="-1" data-note="querywitness"><img loading="lazy" decoding="async" src="assets/querywitness.svg" alt=""></a>
+    </article><article data-category="creative" id="project-SunshowerHarbor" class="project creative illustrated" data-featured>
+      <div class="project-content">
+        <h3>Sunshower Harbor</h3>
+        <p>Explore a rainy fishing village above and below the water.</p>
+        <div class="links"><a class="textlink" href="https://loaff123.github.io/SunshowerHarbor/" aria-label="Open demo · Sunshower Harbor">Open demo<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/SunshowerHarbor" aria-label="Source code · Sunshower Harbor">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://loaff123.github.io/SunshowerHarbor/" aria-label="Open demo · Sunshower Harbor" tabindex="-1"><img loading="lazy" decoding="async" src="assets/SunshowerHarbor.webp" alt=""><video class="preview" data-clip="media/harbor-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video></a>
+    </article><article data-category="creative" id="project-calibre-01" class="project creative illustrated">
+      <div class="project-content">
+        <h3>CALIBRE 01</h3>
+        <p>Rotate a mechanical chronograph and press E to separate the movement, dial and case into seven assemblies.</p>
+        <div class="links"><a class="textlink" href="https://loaff123.github.io/calibre-01/" aria-label="Open demo · CALIBRE 01">Open demo<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/calibre-01" aria-label="Source code · CALIBRE 01">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://loaff123.github.io/calibre-01/" aria-label="Open demo · CALIBRE 01" tabindex="-1"><img loading="lazy" decoding="async" src="assets/calibre-01.webp" alt=""></a>
+    </article><article data-category="creative" id="project-JellyTank" class="project creative illustrated">
+      <div class="project-content">
+        <h3>JellyTank</h3>
+        <p>Drop a metal ball onto three blocks of jelly and adjust the stiffness. Compare how far each one dents. Requires WebGPU.</p>
+        <div class="links"><a class="textlink" href="https://loaff123.github.io/JellyTank/#jelly" aria-label="Open demo · JellyTank">Open demo<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/JellyTank" aria-label="Source code · JellyTank">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://loaff123.github.io/JellyTank/#jelly" aria-label="Open demo · JellyTank" tabindex="-1"><img loading="lazy" decoding="async" src="assets/JellyTank.webp" alt=""></a>
+    </article><article data-category="tools" id="project-bijectionlens" class="project tools illustrated">
+      <div class="project-content">
+        <h3>BijectionLens</h3>
+        <p>Check whether two lists can be paired within a tolerance. Matching 0.75 to the first available number can leave 0 stranded.</p>
+        <div class="links"><a class="textlink" href="https://github.com/loaff123/bijectionlens/blob/main/README.md#L23-L54" aria-label="Try example · BijectionLens" data-note="bijectionlens">View example files<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/bijectionlens" aria-label="Source code · BijectionLens">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://github.com/loaff123/bijectionlens/blob/main/README.md#L23-L54" aria-label="Try example · BijectionLens" tabindex="-1" data-note="bijectionlens"><img loading="lazy" decoding="async" src="assets/bijectionlens.svg" alt=""></a>
+    </article><article data-category="business" id="project-listwell" class="project business illustrated">
+      <div class="project-content">
+        <h3>Listwell</h3>
+        <p>Clean 48 sample contacts before an import. Review six duplicates and four flagged rows, then export an Excel workbook with the originals.</p>
+        <div class="links"><a class="textlink" href="https://loaff123.github.io/listwell/" aria-label="Open demo · Listwell">Open demo<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/listwell" aria-label="Source code · Listwell">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://loaff123.github.io/listwell/" aria-label="Open demo · Listwell" tabindex="-1"><img loading="lazy" decoding="async" src="assets/listwell.webp" alt=""></a>
+    </article><article data-category="creative" id="project-dawngate-fleet" class="project creative illustrated">
+      <div class="project-content">
+        <h3>Dawngate Fleet</h3>
+        <p>Follow a small skiff through a fleet of 37 ships in an 80-second voxel film rendered in the browser.</p>
+        <div class="links"><a class="textlink" href="https://loaff123.github.io/dawngate-fleet/" aria-label="Watch film · Dawngate Fleet">Watch film<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/dawngate-fleet" aria-label="Source code · Dawngate Fleet">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://loaff123.github.io/dawngate-fleet/" aria-label="Watch film · Dawngate Fleet" tabindex="-1"><img loading="lazy" decoding="async" src="assets/dawngate-fleet.webp" alt=""></a>
+    </article><article data-category="business" id="project-tallymatch" class="project business illustrated">
+      <div class="project-content">
+        <h3>TallyMatch</h3>
+        <p>Match two payments to a single invoice. A$750 and A$300 against A$1,280 leave A$230 to collect. Check duplicate IDs before export.</p>
+        <div class="links"><a class="textlink" href="https://loaff123.github.io/tallymatch/" aria-label="Open demo · TallyMatch">Open demo<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/tallymatch" aria-label="Source code · TallyMatch">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://loaff123.github.io/tallymatch/" aria-label="Open demo · TallyMatch" tabindex="-1"><img loading="lazy" decoding="async" src="assets/tallymatch.webp" alt=""></a>
+    </article><article data-category="tools" id="project-joinwitness" class="project tools illustrated">
+      <div class="project-content">
+        <h3>JoinWitness</h3>
+        <p>Trace an inflated order total back to repeated customer keys. A left join turns four rows into eight and changes 250 to 510.</p>
+        <div class="links"><a class="textlink" href="https://github.com/loaff123/joinwitness/blob/main/README.md#L11-L50" aria-label="Try example · JoinWitness" data-note="joinwitness">View example files<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/joinwitness" aria-label="Source code · JoinWitness">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://github.com/loaff123/joinwitness/blob/main/README.md#L11-L50" aria-label="Try example · JoinWitness" tabindex="-1" data-note="joinwitness"><img loading="lazy" decoding="async" src="assets/joinwitness.svg" alt=""></a>
+    </article><article data-category="business" id="project-sitenote" class="project business illustrated">
+      <div class="project-content">
+        <h3>SiteNote</h3>
+        <p>Record a crack above the sink, attach a photo and print a room-by-room report from a 16-point inspection on your phone.</p>
+        <div class="links"><a class="textlink" href="https://loaff123.github.io/sitenote/" aria-label="Open demo · SiteNote">Open demo<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/sitenote" aria-label="Source code · SiteNote">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://loaff123.github.io/sitenote/" aria-label="Open demo · SiteNote" tabindex="-1"><img loading="lazy" decoding="async" src="assets/sitenote.webp" alt=""></a>
+    </article><article data-category="creative" id="project-valley-era-airbridge" class="project creative illustrated">
+      <div class="project-content">
+        <h3>Valley Era: Airbridge</h3>
+        <p>Pause with Space, press V to find households at risk of missing dinner and assign crews to repair a bridge. Desktop game in Chinese.</p>
+        <div class="links"><a class="textlink" href="https://roguevariable.itch.io/valley-era-airbridge" aria-label="Play on itch.io · Valley Era: Airbridge">Play on itch.io<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/valley-era-airbridge" aria-label="Source code · Valley Era: Airbridge">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://roguevariable.itch.io/valley-era-airbridge" aria-label="Play on itch.io · Valley Era: Airbridge" tabindex="-1"><img loading="lazy" decoding="async" src="assets/valley-era-airbridge.webp" alt=""></a>
+    </article><article data-category="creative" id="project-RouteDefense" class="project creative illustrated">
+      <div class="project-content">
+        <h3>Route Defense</h3>
+        <p>Place a gate to redirect traffic past the towers. Check the route before pressing Enter to confirm. Desktop game in Chinese.</p>
+        <div class="links"><a class="textlink" href="https://roguevariable.itch.io/route-defense" aria-label="Play on itch.io · Route Defense">Play on itch.io<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/RouteDefense" aria-label="Source code · Route Defense">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://roguevariable.itch.io/route-defense" aria-label="Play on itch.io · Route Defense" tabindex="-1"><img loading="lazy" decoding="async" src="assets/RouteDefense.webp" alt=""></a>
+    </article><article data-category="creative" id="project-abyssal-ping" class="project creative illustrated">
+      <div class="project-content">
+        <h3>Abyssal Ping</h3>
+        <p>In dark water, each sonar pulse reveals your surroundings and can give your position away. Move with WASD and click to ping.</p>
+        <div class="links"><a class="textlink" href="https://roguevariable.itch.io/abyssal-ping?ref=site" aria-label="Play on itch.io · Abyssal Ping">Play on itch.io<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/abyssal-ping" aria-label="Source code · Abyssal Ping">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://roguevariable.itch.io/abyssal-ping?ref=site" aria-label="Play on itch.io · Abyssal Ping" tabindex="-1"><img loading="lazy" decoding="async" src="assets/abyssal-ping.webp" alt=""></a>
+    </article><article data-category="creative" id="project-gilded-loom" class="project creative illustrated">
+      <div class="project-content">
+        <h3>Gilded Loom</h3>
+        <p>Hold the left mouse button to weave a loop around a swarm, then pull it tight. Right-click to pin the thread and dash.</p>
+        <div class="links"><a class="textlink" href="https://roguevariable.itch.io/gilded-loom?ref=site" aria-label="Play on itch.io · Gilded Loom">Play on itch.io<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/gilded-loom" aria-label="Source code · Gilded Loom">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+      <a class="art" href="https://roguevariable.itch.io/gilded-loom?ref=site" aria-label="Play on itch.io · Gilded Loom" tabindex="-1"><img loading="lazy" decoding="async" src="assets/gilded-loom.webp" alt=""></a>
+    </article><article data-category="tools" id="project-quadaudit" class="project tools compact">
+      <div class="project-content">
+        <h3>QuadAudit</h3>
+        <p>In 183 of 504 designed integration tests, always returning zero met the absolute error target of 10⁻⁸. In 93 of those, the exact answer was nonzero.</p>
+        <div class="links"><a class="textlink" href="https://github.com/loaff123/quadaudit/blob/main/docs/reproducibility.md#L34-L47" aria-label="View example · QuadAudit">View example<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/quadaudit" aria-label="Source code · QuadAudit">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+
+    </article><article data-category="tools" id="project-restartwitness" class="project tools compact">
+      <div class="project-content">
+        <h3>RestartWitness</h3>
+        <p>Replayed a historical OpenMM 8.2 CPU issue. A simulation matched its checkpoint at step 100 and diverged one step later.</p>
+        <div class="links"><a class="textlink" href="https://github.com/loaff123/restartwitness/blob/main/experiments/historical/openmm_cpu_rng/README.md#L23-L42" aria-label="View example · RestartWitness">View example<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/restartwitness" aria-label="Source code · RestartWitness">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+
+    </article><article data-category="tools" id="project-jsoncliff" class="project tools compact">
+      <div class="project-content">
+        <h3>JSONCliff</h3>
+        <p>Run 9007199254740993 through a JavaScript JSON round trip. The last digit changes to 2, which changes the ID itself.</p>
+        <div class="links"><a class="textlink" href="https://github.com/loaff123/jsoncliff/blob/main/examples/api-response.json" aria-label="View example · JSONCliff">View example<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/jsoncliff" aria-label="Source code · JSONCliff">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+
+    </article><article data-category="tools" id="project-coordguard" class="project tools compact">
+      <div class="project-content">
+        <h3>CoordGuard</h3>
+        <p>Compare coordinate grids that differ by a billionth at one point. Exact alignment drops that point. A tolerance of 10⁻⁸ admits a complete pairing.</p>
+        <div class="links"><a class="textlink" href="https://github.com/loaff123/coordguard/blob/main/README.md#L32-L44" aria-label="View example · CoordGuard">View example<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/coordguard" aria-label="Source code · CoordGuard">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+
+    </article><article data-category="tools" id="project-gvarlink" class="project tools compact">
+      <div class="project-content">
+        <h3>GVarLink</h3>
+        <p>Subtract two readings that share a calibration error. The shared error cancels. Treating the errors as independent gives a variance of 8 in this example.</p>
+        <div class="links"><a class="textlink" href="https://github.com/loaff123/gvarlink/blob/main/README.md#L13-L43" aria-label="View example · GVarLink">View example<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/gvarlink" aria-label="Source code · GVarLink">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+
+    </article><article data-category="tools" id="project-dimsleuth" class="project tools compact">
+      <div class="project-content">
+        <h3>DimSleuth</h3>
+        <p>Adding vt and at mixes length and speed. Replacing at with at² fixes the units, but a unit check alone misses the factor of ½.</p>
+        <div class="links"><a class="textlink" href="https://github.com/loaff123/dimsleuth/blob/main/README.md#L9-L19" aria-label="View example · DimSleuth">View example<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a class="source" href="https://github.com/loaff123/dimsleuth" aria-label="Source code · DimSleuth">Source code<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+      </div>
+
+    </article></div>
+        <div class="end-links">
+          <button id="all" hidden>View all 22 projects<svg aria-hidden="true" class="icon"><use href="#down"/></svg></button>
+          <a class="" href="https://loaff123.github.io/listwell/showcase/">Business app portfolio<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+        <p class="caption">The business apps are personal demos with fictional data.</p>
+      </div>
     </section>
-    <section id="open-source" class="section">
-      <div class="section-heading"><h2 data-zh="开源贡献">Open source</h2><span class="mono" data-zh="6 个项目已合并我的修复">6 merged pull requests</span></div>
-      <div class="fix">
+    <section class="wrapper band" id="open-source" aria-labelledby="oss">
+      <h2 id="oss">Open source</h2>
+      <div class="patch">
+        <div class="explain">
+          <p class="kicker">NetworKit #1533</p>
+          <h3>Where did the weights go?</h3>
+          <p>Three edges survived a graph import, but their weights all became zero. I fixed how the importer reads decimals and added regression tests for both import methods.</p>
+          <a class="" href="https://github.com/networkit/networkit/pull/1533">View merged change<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
         <div class="graph">
           <svg viewBox="0 0 320 180" role="img" aria-label="Three weighted edges">
             <path d="M160 25 50 146H270Z" fill="none" stroke="currentColor" stroke-width="2.3"/>
             <g fill="currentColor"><circle cx="160" cy="25" r="10"/><circle cx="50" cy="146" r="10"/><circle cx="270" cy="146" r="10"/></g>
             <g class="labels" text-anchor="middle"><text x="105" y="91">0.25</text><text x="215" y="91">0.50</text><text x="160" y="152">0.75</text></g>
           </svg>
-          <div class="comparison">
-            <div><button data-state="before" aria-pressed="false" data-zh="修复前">Before</button><button data-state="after" aria-pressed="true" data-zh="修复后">After</button></div>
-            <output id="sum">Σ = 1.50</output>
+          <div class="compare">
+            <div class="switch" hidden><button data-state="before" aria-pressed="false">Before</button><button data-state="after" aria-pressed="true">After</button></div>
+            <output id="sum">Total 1.50</output>
           </div>
         </div>
-        <div>
-          <div class="mono">NetworKit &nbsp; / &nbsp; #1533</div>
-          <h3 data-zh="三条边，权重全丢了">Three edges, zero weight</h3>
-          <p data-zh="导入稀疏矩阵时，三条边都在，权重之和却从 1.50 变成了 0。导入器把小数权重当成了整数下标。我让它保留原始权重，并为两种导入方式补上了回归测试。">All three edges survived a sparse matrix import, but their weights summed to zero. The importer treated fractional weights as integer indices. I kept the original weights and added regression tests for both import paths.</p>
-          <a class="link" href="https://github.com/networkit/networkit/pull/1533"><span data-zh="查看已合并的改动">Read the merged patch</span><svg class="icon"><use href="#external"/></svg></a>
+      </div>
+      <details><summary>5 more merged changes<svg aria-hidden="true" class="icon"><use href="#plus"/></svg></summary><ul><li><a class="" href="https://github.com/PyTables/PyTables/pull/1355">PyTables #1355<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Fixed Table.append so it preserves field values across byte orders and copies the correct rows from strided NumPy views.</p>
+      <span>Merged</span></li><li><a class="" href="https://github.com/python-quantities/python-quantities/pull/275">python-quantities #275<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Corrected a 1,000× conversion error. One pond, or gram-force, is 0.00980665 newtons.</p>
+      <a class="" href="https://github.com/python-quantities/python-quantities/blob/v0.17.0/CHANGES.rst#L14">v0.17.0<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></li><li><a class="" href="https://github.com/h5netcdf/h5netcdf/pull/327">h5netcdf #327<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Fixed a TypeError when reading HDF5 attributes that refer to an object or a region.</p>
+      <a class="" href="https://github.com/h5netcdf/h5netcdf/blob/v1.8.3/CHANGELOG.rst#L7">v1.8.3<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></li><li><a class="" href="https://github.com/Unidata/netcdf4-python/pull/1503">netCDF4-Python #1503<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Preserved numeric attributes when writing arrays with a byte order different from the host machine’s.</p>
+      <a class="" href="https://github.com/Unidata/netcdf4-python/blob/v1.7.5rel/Changelog#L7">v1.7.5<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></li><li><a class="" href="https://github.com/Unidata/cftime/pull/420">cftime #420<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Kept year zero in idealised calendars even when the caller passes has_year_zero=False.</p>
+      <a class="" href="https://github.com/Unidata/cftime/blob/v1.6.6.1rel/Changelog#L3-L4">v1.6.6.1<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></li></ul></details>
+    </section>
+    <section id="films" class="band" aria-labelledby="films-label"><div class="wrapper">
+    <div class="media-head"><h2 id="films-label">Films</h2><a class="" href="https://www.youtube.com/@loaf6231">YouTube<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+    <div class="film-grid"><article class="film feature">
+      <div class="screen">
+        <a class="watch" data-watch data-title="Sunshower Harbor" data-youtube="bW2Fo5Pjx7s" href="media/harbor-tour.mp4" aria-label="Watch · Sunshower Harbor · 1:00">
+          <img src="media/harbor-cover.webp" loading="lazy" decoding="async" alt="">
+          <video class="preview" data-clip="media/harbor-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <div class="film-info">
+            <h3>Sunshower Harbor</h3>
+            <span class="film-play"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>Watch film · 1:00</span>
+          </div>
+        </a>
+        <button class="try-clip" hidden aria-pressed="false">Preview</button>
+      </div>
+
+      <div class="film-links"><a class="" href="https://loaff123.github.io/SunshowerHarbor/">Explore the 3D harbor<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><a class="" href="https://www.youtube.com/watch?v=bW2Fo5Pjx7s">Watch in 4K on YouTube<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+    </article><article class="film">
+      <div class="screen">
+        <a class="watch" data-watch data-title="Rooftop Duel in the Rain" data-youtube="i9xTHkLs0AQ" data-bili="BV124UYzCETM" data-part="1" href="https://www.youtube.com/watch?v=i9xTHkLs0AQ" aria-label="Watch · Rooftop Duel in the Rain · 0:45">
+          <img src="media/duel-cover.webp" loading="lazy" decoding="async" alt="">
+          <video class="preview" data-clip="media/duel-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <div class="film-info">
+
+            <span class="film-play"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>0:45</span>
+          </div>
+        </a>
+        <button class="try-clip" hidden aria-pressed="false">Preview</button>
+      </div>
+      <h3>Rooftop Duel in the Rain</h3>
+
+    </article><article class="film">
+      <div class="screen">
+        <a class="watch" data-watch data-title="Butterfly Thrusters" data-youtube="VMXznAYrV5k" data-bili="BV1HBUYzKEjs" data-part="2" href="https://www.youtube.com/watch?v=VMXznAYrV5k" aria-label="Watch · Butterfly Thrusters · 0:45">
+          <img src="media/wings-cover.webp" loading="lazy" decoding="async" alt="">
+          <video class="preview" data-clip="media/wings-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <div class="film-info">
+
+            <span class="film-play"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>0:45</span>
+          </div>
+        </a>
+        <button class="try-clip" hidden aria-pressed="false">Preview</button>
+      </div>
+      <h3>Butterfly Thrusters</h3>
+
+    </article></div>
+  </div></section><section id="music" class="wrapper band" aria-labelledby="music-label">
+    <div class="media-head"><h2 id="music-label">Music</h2><a class="" href="https://soundcloud.com/siyan-zhao/sets/night-shift">SoundCloud<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+    <div class="album">
+      <div class="album-art">
+        <div class="screen">
+          <a data-watch id="sleeve" data-title="Tilt the Room" data-youtube="R6baXtGWS-g" data-bili="BV19zUizwEwS" data-part="1" href="https://www.youtube.com/watch?v=R6baXtGWS-g" aria-label="Watch music video · Tilt the Room">
+            <img width="960" height="540" src="media/music/tilt-still.webp" alt="" loading="lazy">
+            <video class="preview" data-clip="media/music/tilt-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+            <span id="lyric" aria-hidden="true"></span>
+          </a>
+          <button class="try-clip" hidden aria-pressed="false">Preview</button>
+        </div>
+        <div class="transport" hidden>
+          <div class="timeline"><span id="elapsed">0:00</span><input id="position" type="range" aria-label="Seek" min="0" max="129" step="0.1" value="0"><span id="duration">2:09</span></div>
+          <div class="controls">
+            <span id="song-index">01 / 03</span>
+            <div><button type="button" data-action="prev" aria-label="Previous track"><svg aria-hidden="true" class="glyph prev" viewBox="0 0 24 24"><path d="M20 5v14L8 12ZM4 5h3v14H4z"/></svg></button><button type="button" data-action="play" aria-label="Play"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg aria-hidden="true" class="glyph pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><button type="button" data-action="next" aria-label="Next track"><svg aria-hidden="true" class="glyph next" viewBox="0 0 24 24"><path d="M4 5v14l12-7ZM17 5h3v14h-3z"/></svg></button></div>
+            <button type="button" data-action="mute" aria-label="Mute"><svg aria-hidden="true" class="glyph sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM15 8a5 5 0 0 1 0 8l-1-1.6a3 3 0 0 0 0-4.8ZM18 5a9 9 0 0 1 0 14l-1-1.6a7 7 0 0 0 0-10.8Z"/></svg><svg aria-hidden="true" class="glyph silent" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM15 8l3 3 3-3 1 1-3 3 3 3-1 1-3-3-3 3-1-1 3-3-3-3Z"/></svg></button>
+          </div>
+          <audio id="audio" preload="none"></audio>
+          <p role="status" id="player-state" class="sr-only"></p>
+          <p role="alert" id="media-error" hidden>Playback unavailable. Try the album on SoundCloud.</p>
         </div>
       </div>
-      <div class="rows" id="pulls"></div>
-    </section>
-    <section id="notes" class="section">
-      <div class="section-heading"><h2 data-zh="交互式技术笔记">Interactive notes</h2><span class="mono" data-zh="可在浏览器中直接试验">Run in your browser</span></div>
-      <div id="experiments"></div>
-      <h3 id="research-tools" class="other" data-zh="更多研究工具">More research tools</h3>
-      <div class="rows" id="research"></div>
-    </section>
-    <section id="about" class="section">
-      <img class="about-portrait" src="assets/siyan-zhao.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="Siyan Zhao">
-      <div class="about-text">
-        <h2 data-zh="关于我">About me</h2>
-        <p data-zh="我住在墨尔本。我在墨尔本大学就读过商学学士和信息技术硕士课程。">I live in Melbourne, Australia. I studied for a Bachelor of Commerce and a Master of Information Technology at the University of Melbourne.</p>
-        <p data-zh="我喜欢把问题缩小到一个能复现的例子。有时一行数据、一个小数或一条重复记录，就能说明结果为什么不对。">I like finding the smallest example that explains a wrong answer. Sometimes it takes one row, a fraction or a repeated key.</p>
-        <p data-zh="这里附上了代码、测试和示例，方便你自己验证结果。">I link to the code, tests and examples so you can check the results.</p>
+      <div class="record">
+        <h3>Night Shift <span>EP</span></h3>
+        <p>One coin starts a pinball game. The next goes into dryer 13. By dawn, a paper boat is on the water.</p>
+        <div class="playlist"><div class="track">
+      <a data-song href="media/music/tilt.mp3" data-seconds="129" data-title="Tilt the Room" data-art="media/music/tilt" data-lyrics="[[0.12,&quot;One coin.&quot;],[1.79,&quot;&quot;],[3.92,&quot;Three balls.&quot;],[5.35,&quot;&quot;],[7.75,&quot;Watch this.&quot;],[8.96,&quot;&quot;],[16.25,&quot;Little bit of nickel in a red-hot slot&quot;],[18.15,&quot;Wrist like a spring, give it all I got&quot;],[20.1,&quot;Click-clack, kick back, straight up the track&quot;],[22.03,&quot;Hit the little yellow guy, he hits me back&quot;],[23.97,&quot;Two for the trouble and a ten for the trick&quot;],[25.88,&quot;Got a pocket full of tickets and a peppermint stick&quot;],[27.86,&quot;Lady at the counter says we’re closing soon&quot;],[29.79,&quot;Honey, keep the lights on, let me play one tune&quot;],[32.61,&quot;Hold it on the left&quot;],[34.69,&quot;Let it roll&quot;],[36.68,&quot;Everybody take one breath&quot;],[39.08,&quot;Go!&quot;],[39.61,&quot;Left flip, right flip, bang ba-boom!&quot;],[41.38,&quot;I don’t tilt the table, I tilt the room&quot;],[43.48,&quot;Ring that bell, wake the folks next door&quot;],[45.22,&quot;One little silver ball, one more, one more&quot;],[47.32,&quot;Left flip, right flip, bang ba-boom!&quot;],[49.1,&quot;I don’t tilt the table, I tilt the room&quot;],[51.34,&quot;&quot;],[72.24,&quot;Nine-nine-nine on the dial, don’t blink&quot;],[74.17,&quot;Red light winking at me, what do you think?&quot;],[76.2,&quot;Bank shot, jackpot, stuck on a screw&quot;],[78.14,&quot;Give it just a little bit of how-do-you-do&quot;],[80.03999999999999,&quot;Now the floor’s gone crooked and the band can’t stand&quot;],[82.05,&quot;Bass man’s hanging on with one free hand&quot;],[84.01,&quot;Lady at the counter puts a penny in the slot&quot;],[85.92,&quot;Steps up to the glass, says, “Is that all you got?”&quot;],[88.67,&quot;Hold it on the left&quot;],[90.78999999999999,&quot;Let it roll&quot;],[92.77000000000001,&quot;Everybody take one breath&quot;],[95.72999999999999,&quot;Shh…&quot;],[96.89,&quot;&quot;],[97.67,&quot;Left flip, right flip, bang ba-boom!&quot;],[99.44,&quot;I don’t tilt the table, I tilt the room&quot;],[101.53999999999999,&quot;Ring that bell, wake the folks next door&quot;],[103.28,&quot;One little silver ball, one more, one more&quot;],[105.38,&quot;Left flip, right flip, bang ba-boom!&quot;],[107.16,&quot;I don’t tilt the table, I tilt the room&quot;],[111.35,&quot;&quot;],[114.22,&quot;One more?&quot;],[115.65,&quot;&quot;],[118.12,&quot;One more!&quot;],[121.84,&quot;Tilt!&quot;],[122.95,&quot;&quot;]]" aria-current="true">
+        <img src="media/music/tilt.webp" width="44" height="44" alt="" loading="lazy">
+        <span>Tilt the Room</span>
+        <time datetime="PT129S">2:09</time>
+      </a>
+      <a class="mv" data-watch data-title="Tilt the Room" data-youtube="R6baXtGWS-g" data-bili="BV19zUizwEwS" data-part="1" href="https://www.youtube.com/watch?v=R6baXtGWS-g" aria-label="Watch music video · Tilt the Room"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>MV</a>
+    </div><div class="track">
+      <a data-song href="media/music/seven.mp3" data-seconds="132" data-title="Seven Minutes Left" data-art="media/music/seven" data-lyrics="[[9.98,&quot;Two a.m. on a plastic chair&quot;],[14.26,&quot;Your red sock’s tumbling with my pair&quot;],[18.82,&quot;You draw a little house in steam&quot;],[23.26,&quot;On the window of machine thirteen&quot;],[27.05,&quot;Your bus goes by&quot;],[31.52,&quot;You let it go&quot;],[36.13,&quot;We both look up&quot;],[40.81,&quot;The numbers glow&quot;],[45.26,&quot;Seven minutes left&quot;],[47.68,&quot;On the dryer by the door&quot;],[49.75,&quot;I’ve been folding the same shirt&quot;],[52.22,&quot;Since the clock said twenty-four&quot;],[54.42,&quot;If you put another coin in&quot;],[56.93,&quot;I won’t tell you they’re dry&quot;],[59.12,&quot;Seven minutes left&quot;],[61.4,&quot;And I still haven’t said goodbye&quot;],[65.28,&quot;&quot;],[74.03999999999999,&quot;You fold a sleeve, I fold it twice&quot;],[78.83,&quot;Your soda’s down to melting ice&quot;],[83.55,&quot;The little house is fading fast&quot;],[87.59,&quot;You draw two bikes against the glass&quot;],[91.53,&quot;The buzzer goes&quot;],[96.13,&quot;You take my hand&quot;],[101.87,&quot;I think I understand&quot;],[105.25999999999999,&quot;Seven minutes left&quot;],[107.68,&quot;On the dryer by the door&quot;],[109.75,&quot;I’ve been folding the same shirt&quot;],[112.22,&quot;Since the clock said twenty-four&quot;],[114.42,&quot;If you put another coin in&quot;],[116.93,&quot;I won’t tell you they’re dry&quot;],[119.12,&quot;Seven minutes left&quot;],[121.4,&quot;And I still haven’t said goodbye&quot;],[125.28,&quot;&quot;],[126,&quot;You put another coin in&quot;],[128.91,&quot;So did I&quot;],[131.76,&quot;&quot;]]">
+        <img src="media/music/seven.webp" width="44" height="44" alt="" loading="lazy">
+        <span>Seven Minutes Left</span>
+        <time datetime="PT132S">2:12</time>
+      </a>
+      <a class="mv" data-watch data-title="Seven Minutes Left" data-youtube="UTElYlwhx34" data-bili="BV19zUizwEwS" data-part="2" href="https://www.youtube.com/watch?v=UTElYlwhx34" aria-label="Watch music video · Seven Minutes Left"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>MV</a>
+    </div><div class="track">
+      <a data-song href="media/music/paper.mp3" data-seconds="133" data-title="Paper Boat at Six" data-art="media/music/paper" data-lyrics="[]">
+        <img src="media/music/paper.webp" width="44" height="44" alt="" loading="lazy">
+        <span>Paper Boat at Six</span>
+        <time datetime="PT133S">2:13</time>
+      </a>
+      <a class="mv" data-watch data-title="Paper Boat at Six" data-youtube="z_xTtuepVyI" data-bili="BV19zUizwEwS" data-part="3" href="https://www.youtube.com/watch?v=z_xTtuepVyI" aria-label="Watch music video · Paper Boat at Six"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>MV</a>
+    </div></div>
       </div>
-      <div class="contact">
-        <h3 data-zh="联系与简历">Contact &amp; résumé</h3>
-        <p data-zh="想讨论某个项目或反馈问题，可以在对应的 GitHub 仓库开一个 Issue，附上简短示例。请勿发布个人信息或客户数据。">For a project question or a bug, open an issue in the relevant GitHub repository with a small example. Please leave out personal or client data.</p>
-        <div class="actions">
-          <a class="link" href="https://github.com/loaff123">GitHub <svg class="icon"><use href="#external"/></svg></a>
-          <a class="link" data-resume href="resume.html"><span data-zh="可打印简历">Printable résumé</span><svg class="icon"><use href="#external"/></svg></a>
-        </div>
-        <a data-business class="link" href="/listwell/showcase/"><span data-zh="中英文商业应用作品集">Business app portfolio</span><svg class="icon"><use href="#external"/></svg></a>
+    </div>
+    <details class="credit"><summary>Instrument credits<svg aria-hidden="true" class="icon"><use href="#plus"/></svg></summary>
+      <p>Paper Boat at Six · <a class="" href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano V3<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a> — Alexander Holm (<a class="" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>). Samples trimmed, pitched, sequenced, spatialised and mixed.
+      <a class="" href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a> — Versilian Studios (CC0).</p>
+    </details>
+  </section>
+    <section id="notes" class="band" aria-labelledby="notebook"><div class="wrapper">
+      <h2 id="notebook">Interactive notes</h2>
+      <div class="notes"><a href="https://github.com/loaff123/querywitness/blob/main/benchmarks/v1/witnesses/count_nullable/fixture.sql" data-note="querywitness"><span>QueryWitness<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></span><h3>One row, two counts</h3><p>Add a number or a NULL. Watch which count changes.</p></a><a href="https://github.com/loaff123/bijectionlens/blob/main/README.md#L23-L54" data-note="bijectionlens"><span>BijectionLens<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></span><h3>Which zero gets a partner?</h3><p>Move the tolerance slider and compare two ways of pairing the same numbers.</p></a><a href="https://github.com/loaff123/joinwitness/blob/main/README.md#L11-L50" data-note="joinwitness"><span>JoinWitness<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></span><h3>How four orders add up to 510</h3><p>Change the matches for each customer. Find the first order that gets counted twice.</p></a></div>
+    </div></section>
+    <section id="about" class="wrapper band" aria-labelledby="about-title">
+      <img src="assets/siyan-zhao.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="Portrait of Siyan Zhao">
+      <h2 id="about-title">About me</h2>
+      <div>
+        <p>I’m based in Melbourne, Australia. I studied for a Bachelor of Commerce and a Master of Information Technology at the University of Melbourne.</p>
+        <p>I like finding small examples that explain surprising results in code. I also build tools for quoting, reporting and cleaning up spreadsheets.</p>
+        <div class="links"><a class="" href="resume.html">View résumé<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a><a class="" href="https://github.com/loaff123">GitHub<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
       </div>
     </section>
   </main>
-  <footer class="frame">
-    <span>© Siyan Zhao</span><a href="https://github.com/loaff123/loaff123.github.io" data-zh="本站源码">Website source</a>
-    <a href="#top"><span data-zh="返回顶部">Back to top</span><svg class="icon up"><use href="#down"/></svg></a>
-  </footer>
-  <dialog aria-labelledby="note-title">
-    <button id="close" aria-label="Close"><svg class="icon"><use href="#plus"/></svg></button>
+  <footer class="wrapper"><span>© Siyan Zhao</span><a class="" href="#top">Back to top</a></footer>
+  <dialog id="notebook-view" aria-labelledby="note-title">
+    <form method="dialog"><button aria-label="Close" autofocus><svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button></form>
     <div id="note"></div>
+  </dialog>
+  <aside id="mini" aria-label="Music player" hidden>
+    <a href="#music"><img alt="" width="40" height="40" loading="lazy"><span></span></a><button type="button" data-action="play" aria-label="Play"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg aria-hidden="true" class="glyph pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><button type="button" data-action="next" aria-label="Next track"><svg aria-hidden="true" class="glyph next" viewBox="0 0 24 24"><path d="M4 5v14l12-7ZM17 5h3v14h-3z"/></svg></button>
+    <button type="button" id="stop-music" aria-label="Stop and close"><svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
+  </aside>
+  <dialog id="cinema" aria-labelledby="film-name">
+    <div class="cinema-head"><h3 id="film-name"></h3><form method="dialog"><button aria-label="Close video" autofocus><svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button></form></div>
+    <div id="screening"></div>
+    <div class="film-links" id="watch-links"></div>
   </dialog>
 </body>
 </html>
