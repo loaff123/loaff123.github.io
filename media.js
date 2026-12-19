@@ -6,10 +6,10 @@
   const t = (en,cn) => zh ? cn : en;
   const ordinary = e => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const cinema = $('#cinema'), audio = $('#audio'), mini = $('#mini');
   const covers = all('.preview');
-  let pending, active;
+  const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  let active, pending;
   const sleeve=$('#sleeve'), lyric=$('#lyric');
 
   // The posters remain ordinary links. Attach a silent source only on intent.
@@ -25,9 +25,10 @@
       button.textContent = t('Preview','预览');
     }
   }
-  function preview(video,button,manual) {
+  function preview(video,button,manual=false) {
     stopClip();
-    if (document.hidden || cinema.open || (!manual && !audio.paused && sleeve.contains(video))) return;
+    if (!video.dataset.clip || document.hidden || document.querySelector('dialog[open]')) return;
+    if (!manual && !audio.paused && sleeve.contains(video)) return;
     const request = active = {video,button,manual};
     video.muted = true;
     if (video.getAttribute('src')!==video.dataset.clip) video.src=video.dataset.clip;
@@ -45,19 +46,20 @@
     if (entries.some(e=>!e.isIntersecting && active?.video===e.target)) stopClip();
   });
   for (const video of covers) {
-    const box = video.closest('.screen,.art');
+    const box = video.closest('.screen,.art,.showcase');
     const button = box.querySelector('.try-clip');
-    box.addEventListener('pointerenter',e=>{
-      if (!fine.matches || e.pointerType==='touch' || !motion.matches || navigator.connection?.saveData) return;
+    box.addEventListener('pointerenter',event=>{
+      if (!fine.matches || event.pointerType==='touch' || !motion.matches || navigator.connection?.saveData) return;
+      if (!video.dataset.clip || active?.video===video) return;
       clearTimeout(pending);
-      pending=setTimeout(()=>preview(video,button,false),300);
+      pending=setTimeout(()=>preview(video,button),300);
     });
     box.addEventListener('pointerleave',()=>{
       clearTimeout(pending);
       if (active?.video===video && !active.manual) stopClip();
     });
     if (button) {
-      button.hidden=false;
+      button.hidden=!video.dataset.clip;
       button.addEventListener('click',()=>active?.video===video ? stopClip() : preview(video,button,true));
     }
     offscreen?.observe(video);
@@ -157,11 +159,21 @@
     }
     stopClip();
     const pic=sleeve.querySelector('img'), clip=sleeve.querySelector('video');
-    const poster=a.dataset.art+'-still.webp';
+    const poster=a.dataset.art;
+    // Scroll the track list only. Changing songs should never move the page.
+    const row=a.parentElement, list=row.parentElement;
+    const top=row.offsetTop, bottom=top+row.offsetHeight;
+    if (top<list.scrollTop) list.scrollTop=top;
+    else if (bottom>list.scrollTop+list.clientHeight) list.scrollTop=bottom-list.clientHeight;
     if (pic.getAttribute('src')!==poster) pic.src=poster;
-    clip.dataset.clip=a.dataset.art+'-preview.mp4';
+    clip.dataset.clip=a.dataset.preview;
+    sleeve.parentElement.querySelector('.try-clip').hidden=!a.dataset.preview;
+    sleeve.classList.toggle('audio-only', !mv);
+    sleeve.removeAttribute('aria-haspopup');
+    if (mv?.hasAttribute('aria-haspopup')) sleeve.setAttribute('aria-haspopup','dialog');
+    const source=mv || a;
     for (const key of ['href','aria-label','data-title','data-youtube','data-bili','data-part']) {
-      if (mv.hasAttribute(key)) sleeve.setAttribute(key,mv.getAttribute(key));
+      if (source.hasAttribute(key)) sleeve.setAttribute(key,source.getAttribute(key));
       else sleeve.removeAttribute(key);
     }
     $('#song-index').textContent=[index+1,songs.length].map(n=>String(n).padStart(2,'0')).join(' / ');
@@ -193,6 +205,11 @@
       if(index===i) toggle();
       else change(i);
     });
+  });
+  sleeve.addEventListener('click',e=>{
+    if (!ordinary(e)) return;
+    if (sleeve.classList.contains('audio-only')) { e.preventDefault(); toggle(); }
+    else if (sleeve.hasAttribute('aria-haspopup')) { e.preventDefault(); watch(sleeve); }
   });
   const actions={play:toggle,prev:()=>change(index-1),next:()=>change(index+1),mute:()=>{
     audio.muted=!audio.muted;
