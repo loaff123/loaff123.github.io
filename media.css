@@ -41,13 +41,16 @@
 .album-picker img{border-radius:6px;object-fit:cover}
 .album-picker button:hover{background:#e5eaf1}
 .album-picker button[aria-pressed=true]{background:var(--ink);color:#fff}
-@media(max-width:650px){
+@media(max-width:860px){
   #music .album-picker{order:1;flex:0 0 100%}
   .album-picker button{flex:1;gap:7px;padding:6px;font-size:14px}
 }
+@media(max-width:530px){
+  .album-picker button{flex-direction:column;gap:5px;padding:7px 2px;font-size:13px;line-height:1.25}
+  .album-picker img{width:26px;height:26px}
+}
 @media(max-width:365px){
-  .album-picker button{font-size:13px;gap:5px;padding:5px}
-  .album-picker img{width:22px;height:22px}
+  .album-picker button{font-size:12px;padding-inline:0}
 }
 .album{display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;background:var(--fog);border-radius:18px;padding:clamp(22px,3vw,42px)}
 .album-art,.record{min-width:0}

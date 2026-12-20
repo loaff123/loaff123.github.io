@@ -10,7 +10,7 @@ Hover over [Sunshower Harbor](https://loaff123.github.io/) to see the boats and 
 - [Open source](https://loaff123.github.io/#open-source) shows how three edge weights disappeared during a graph import and what I changed to preserve them.
 - [QueryWitness](https://loaff123.github.io/querywitness/) shows how two SQL queries count the same row differently.
 - Watch a [one-minute tour of Sunshower Harbor](https://loaff123.github.io/#films) or explore the 3D scene yourself.
-- [Music](https://loaff123.github.io/#music) has six tracks across *Lost & Found* and *Night Shift*. Switch EPs or play all six in order. The four vocal tracks include timed lyrics.
+- [Music](https://loaff123.github.io/#music) has nine tracks across *Off the Rails*, *Lost & Found* and *Night Shift*. Switch EPs or play all nine in order. The seven vocal tracks include timed lyrics.
 
 ### Running the site
 
@@ -26,6 +26,6 @@ Instrument credits are in the [music section](https://loaff123.github.io/#music)
 - [开源贡献](https://loaff123.github.io/zh.html#open-source)里可以对比修复前后的导入结果，看看三条边的权重是怎么丢失的。
 - [QueryWitness](https://loaff123.github.io/querywitness/) 用一行数据演示两种 SQL 计数方式的差异。
 - [影像](https://loaff123.github.io/zh.html#films)里有一分钟的渔港漫游，也可以进入三维场景自己探索。
-- [音乐](https://loaff123.github.io/zh.html#music)收录了《失物招领》和《夜班》两张唱片，可切换唱片或按顺序连播六首曲子。四首人声歌曲带同步歌词。乐器采样来源和许可也列在这里。
+- [音乐](https://loaff123.github.io/zh.html#music)收录了《婚礼大暴走》《失物招领》和《夜班》三张唱片，可切换唱片或按顺序连播九首曲子。七首人声歌曲带同步歌词。乐器采样来源和许可也列在这里。
 
 GitHub Pages 从 `main` 分支的根目录发布静态文件。直接打开 `zh.html` 可以浏览中文版。本地测试嵌入视频和拖动播放进度时，请使用支持分段请求的 HTTP 服务器。各个应用独立运行。音视频播放逻辑在 `media.js`，作品筛选在 `ui.js`。字体许可文件在 `assets/fonts/`。
