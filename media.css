@@ -34,6 +34,21 @@
 #screening{background:black;display:grid;place-items:center}
 #screening>*{width:100%;aspect-ratio:16/9;max-height:calc(94dvh - 126px);border:none;display:block}
 /* Audio and music videos */
+#music .media-head{column-gap:24px;flex-wrap:wrap}
+#release-link{margin-left:auto}
+#music .album-picker{gap:4px;align-items:center;border-radius:13px;padding:4px;background:var(--fog)}
+.album-picker button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:6px 14px 6px 7px;border-radius:10px;letter-spacing:-.018em;font-size:15px;font-weight:530;color:#424d5a}
+.album-picker img{border-radius:6px;object-fit:cover}
+.album-picker button:hover{background:#e5eaf1}
+.album-picker button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:650px){
+  #music .album-picker{order:1;flex:0 0 100%}
+  .album-picker button{flex:1;gap:7px;padding:6px;font-size:14px}
+}
+@media(max-width:365px){
+  .album-picker button{font-size:13px;gap:5px;padding:5px}
+  .album-picker img{width:22px;height:22px}
+}
 .album{display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;background:var(--fog);border-radius:18px;padding:clamp(22px,3vw,42px)}
 .album-art,.record{min-width:0}
 .album-art .try-clip{inset:10px auto auto 10px}

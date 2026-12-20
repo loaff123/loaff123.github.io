@@ -18,9 +18,9 @@
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=7">
-  <link rel="stylesheet" href="media.css?v=7">
+  <link rel="stylesheet" href="media.css?v=8">
   <script defer src="ui.js?v=7"></script>
-  <script defer src="media.js?v=7"></script>
+  <script defer src="media.js?v=8"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -1145,21 +1145,26 @@
     </article></div>
 
   </div></section><section id="music" class="wrapper band" aria-labelledby="music-label">
-    <div class="media-head"><h2 id="music-label">Music</h2><a class="" href="https://soundcloud.com/siyan-zhao/sets/night-shift">SoundCloud<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+    <div class="media-head"><h2 id="music-label">Music</h2>
+      <div class="album-picker" role="group" aria-label="Choose an EP" hidden>
+        <button type="button" aria-controls="lost-and-found" aria-pressed="true"><img src="media/music/lost-and-found.webp" width="28" height="28" alt="" loading="lazy">Lost &amp; Found</button>
+        <button type="button" aria-controls="night-shift" aria-pressed="false"><img src="media/music/tilt.webp" width="28" height="28" alt="" loading="lazy">Night Shift</button>
+      </div>
+      <a id="release-link" href="https://soundcloud.com/siyan-zhao/sets/lost-and-found">SoundCloud<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
     <div class="album">
       <div class="album-art">
         <div class="screen">
-          <a id="sleeve" data-title="Tilt the Room" data-youtube="R6baXtGWS-g" data-bili="BV19zUizwEwS" data-part="1" href="https://www.youtube.com/watch?v=R6baXtGWS-g" aria-label="Watch music video · Tilt the Room">
-            <img width="960" height="540" src="media/music/tilt-still.webp" alt="" loading="lazy">
-            <video class="preview" data-clip="media/music/tilt-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <a id="sleeve" data-title="Keep the Jacket" data-youtube="RONpFQ83diE" data-bili="BV16hU7zREjR" data-part="1" href="https://www.youtube.com/watch?v=RONpFQ83diE" aria-label="Watch music video · Keep the Jacket">
+            <img width="960" height="540" src="media/music/jacket-still.webp" alt="" loading="lazy">
+            <video class="preview" data-clip="media/music/jacket-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
             <span id="lyric" aria-hidden="true"></span>
           </a>
           <button class="try-clip" hidden aria-pressed="false">Preview</button>
         </div>
         <div class="transport" hidden>
-          <div class="timeline"><span id="elapsed">0:00</span><input id="position" type="range" aria-label="Seek" min="0" max="129" step="0.1" value="0"><span id="duration">2:09</span></div>
+          <div class="timeline"><span id="elapsed">0:00</span><input id="position" type="range" aria-label="Seek" min="0" max="128" step="0.1" value="0"><span id="duration">2:08</span></div>
           <div class="controls">
-            <span id="song-index">01 / 03</span>
+            <span id="song-index">01 / 06</span>
             <div><button type="button" data-action="prev" aria-label="Previous track"><svg aria-hidden="true" class="glyph prev" viewBox="0 0 24 24"><path d="M20 5v14L8 12ZM4 5h3v14H4z"/></svg></button><button type="button" data-action="play" aria-label="Play"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg aria-hidden="true" class="glyph pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><button type="button" data-action="next" aria-label="Next track"><svg aria-hidden="true" class="glyph next" viewBox="0 0 24 24"><path d="M4 5v14l12-7ZM17 5h3v14h-3z"/></svg></button></div>
             <button type="button" data-action="mute" aria-label="Mute"><svg aria-hidden="true" class="glyph sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM15 8a5 5 0 0 1 0 8l-1-1.6a3 3 0 0 0 0-4.8ZM18 5a9 9 0 0 1 0 14l-1-1.6a7 7 0 0 0 0-10.8Z"/></svg><svg aria-hidden="true" class="glyph silent" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM15 8l3 3 3-3 1 1-3 3 3 3-1 1-3-3-3 3-1-1 3-3-3-3Z"/></svg></button>
           </div>
@@ -1168,11 +1173,41 @@
           <p role="alert" id="media-error" hidden>Playback unavailable. Try the album on SoundCloud.</p>
         </div>
       </div>
-      <div class="record">
+      <div class="record" id="lost-and-found" data-release="https://soundcloud.com/siyan-zhao/sets/lost-and-found">
+        <h3>Lost &amp; Found <span>EP</span></h3>
+        <p>A tape in a jacket pocket. A recipe on an old voicemail. A ticket to a platform that doesn’t exist.</p>
+        <div class="playlist">
+        <div class="track">
+          <a data-song href="media/music/jacket.mp3" data-seconds="128" data-title="Keep the Jacket" data-art="media/music/jacket-still.webp" data-preview="media/music/jacket-preview.mp4" data-lyrics="[[0.472,&quot;One, two!&quot;],[1.712,&quot;&quot;],[1.912,&quot;One, two, three, four!&quot;],[3.632,&quot;&quot;],[9.722,&quot;I dropped your books at the corner store&quot;],[12.622,&quot;&quot;],[13.012,&quot;Your boots are in a bag by the door&quot;],[15.812,&quot;&quot;],[16.222,&quot;I said we&#x27;re even, then I hit the brakes&quot;],[19.492,&quot;&quot;],[19.532,&quot;There&#x27;s one more thing I need to take&quot;],[22.422,&quot;&quot;],[22.932,&quot;Red lining, left side&quot;],[25.922,&quot;&quot;],[25.932,&quot;Check it twice, it likes to hide&quot;],[28.152,&quot;&quot;],[28.162,&quot;Keep the jacket, I want my tape back&quot;],[31.092,&quot;&quot;],[31.122,&quot;It&#x27;s in the pocket with the broken snap&quot;],[34.352,&quot;&quot;],[34.392,&quot;That&#x27;s my dad on a four-track&quot;],[37.492,&quot;&quot;],[37.502,&quot;Keep the jacket, I want my tape back&quot;],[42.382,&quot;&quot;],[43.732,&quot;He was twenty-three and out of tune&quot;],[46.742,&quot;&quot;],[46.912,&quot;With a borrowed bass in a rented room&quot;],[49.982,&quot;&quot;],[50.102,&quot;Somebody coughs and he starts to laugh&quot;],[53.032,&quot;&quot;],[53.042,&quot;I play it twice just to hear that part&quot;],[56.092,&quot;&quot;],[57.182,&quot;Red lining, left side&quot;],[60.092,&quot;&quot;],[60.112,&quot;Check it twice, it likes to hide&quot;],[62.452,&quot;&quot;],[62.472,&quot;Keep the jacket, I want my tape back&quot;],[65.402,&quot;&quot;],[65.422,&quot;It&#x27;s in the pocket with the broken snap&quot;],[68.612,&quot;&quot;],[68.632,&quot;That&#x27;s my dad on a four-track&quot;],[71.772,&quot;&quot;],[71.792,&quot;Keep the jacket, I want my tape back&quot;],[76.582,&quot;&quot;],[80.382,&quot;You can hear him say&quot;],[83.712,&quot;&quot;],[83.742,&quot;Is this thing on?&quot;],[86.672,&quot;&quot;],[86.732,&quot;Then he counts them in&quot;],[90.122,&quot;&quot;],[90.152,&quot;And they&#x27;re gone&quot;],[94.052,&quot;&quot;],[94.192,&quot;One, two!&quot;],[95.592,&quot;&quot;],[95.682,&quot;One, two, three, four!&quot;],[97.452,&quot;&quot;],[99.862,&quot;Keep the jacket, I want my tape back&quot;],[102.792,&quot;&quot;],[102.812,&quot;It&#x27;s in the pocket with the broken snap&quot;],[106.012,&quot;&quot;],[106.052,&quot;That&#x27;s my dad on a four-track&quot;],[109.192,&quot;&quot;],[109.202,&quot;Keep the jacket, I want my tape back&quot;],[114.142,&quot;&quot;],[118.582,&quot;Keep the jacket&quot;],[121.502,&quot;&quot;],[121.532,&quot;I want my tape back!&quot;],[126.162,&quot;&quot;]]" aria-current="true">
+            <img src="media/music/jacket.webp" width="44" height="44" alt="" loading="lazy">
+            <span>Keep the Jacket</span>
+            <time datetime="PT128S">2:08</time>
+          </a>
+          <a class="mv" data-watch data-title="Keep the Jacket" data-youtube="RONpFQ83diE" data-bili="BV16hU7zREjR" data-part="1" href="https://www.youtube.com/watch?v=RONpFQ83diE" aria-label="Watch music video · Keep the Jacket"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>MV</a>
+        </div>
+        <div class="track">
+          <a data-song href="media/music/lemon.mp3" data-seconds="131" data-title="Half a Lemon" data-art="media/music/lemon-still.webp" data-preview="media/music/lemon-preview.mp4" data-lyrics="[[1.24,&quot;I found your number on a paper bag&quot;],[5.77,&quot;&quot;],[7.16,&quot;Between the flour and the tea&quot;],[10.8,&quot;&quot;],[11.97,&quot;I found a message from a year ago&quot;],[16.11,&quot;&quot;],[17.46,&quot;You left a recipe for me&quot;],[21.15,&quot;&quot;],[23.09,&quot;Half a lemon, just a little salt&quot;],[27.34,&quot;&quot;],[28.58,&quot;Turn it down before it boils&quot;],[32.29,&quot;&quot;],[33.93,&quot;Then you say my name&quot;],[36.5,&quot;&quot;],[36.84,&quot;I play it all again&quot;],[39.09,&quot;&quot;],[39.23,&quot;Half a lemon, just a little salt&quot;],[43.27,&quot;&quot;],[45.45,&quot;I know the measure by the weight of it&quot;],[49.69,&quot;&quot;],[50.77,&quot;I know the minute by the smell&quot;],[54.56,&quot;&quot;],[56.07,&quot;I know the bus that passes by your window&quot;],[60.74,&quot;&quot;],[61.38,&quot;I know the little bicycle bell&quot;],[64.97,&quot;&quot;],[65.74,&quot;Half a lemon, just a little salt&quot;],[69.91,&quot;&quot;],[71.14,&quot;Turn it down before it boils&quot;],[74.99,&quot;&quot;],[76.32,&quot;Then you say my name&quot;],[78.99,&quot;&quot;],[79.31,&quot;I play it all again&quot;],[81.52,&quot;&quot;],[81.73,&quot;Half a lemon, just a little salt&quot;],[85.86,&quot;&quot;],[93.53,&quot;I could make it in my sleep&quot;],[96.98,&quot;&quot;],[97.44,&quot;It&#x27;s the last ten seconds that I keep&quot;],[101.74,&quot;&quot;],[102.88,&quot;Half a lemon, just a little salt&quot;],[107.24,&quot;&quot;],[113.46,&quot;Then you say my name&quot;],[116.97,&quot;&quot;],[118.38,&quot;I play it all again&quot;],[121.9,&quot;&quot;]]">
+            <img src="media/music/lemon.webp" width="44" height="44" alt="" loading="lazy">
+            <span>Half a Lemon</span>
+            <time datetime="PT131S">2:11</time>
+          </a>
+          <a class="mv" data-watch data-title="Half a Lemon" data-youtube="k0C6ejINdRE" data-bili="BV16hU7zREjR" data-part="2" href="https://www.youtube.com/watch?v=k0C6ejINdRE" aria-label="Watch music video · Half a Lemon"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>MV</a>
+        </div>
+        <div class="track">
+          <a data-song href="media/music/platform.mp3" data-seconds="132" data-title="Platform Zero" data-art="media/music/platform-still.webp" data-preview="media/music/platform-preview.mp4" data-lyrics="[]">
+            <img src="media/music/platform.webp" width="44" height="44" alt="" loading="lazy">
+            <span>Platform Zero</span>
+            <time datetime="PT132S">2:12</time>
+          </a>
+          <a class="mv" data-watch data-title="Platform Zero" data-youtube="LkTpuqMVEDs" data-bili="BV16hU7zREjR" data-part="3" href="https://www.youtube.com/watch?v=LkTpuqMVEDs" aria-label="Watch music video · Platform Zero"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>MV</a>
+        </div>
+        </div>
+      </div>
+      <div class="record" id="night-shift" data-release="https://soundcloud.com/siyan-zhao/sets/night-shift">
         <h3>Night Shift <span>EP</span></h3>
         <p>One coin starts a pinball game. The next goes into dryer 13. By dawn, a paper boat is on the water.</p>
         <div class="playlist"><div class="track">
-      <a data-song href="media/music/tilt.mp3" data-seconds="129" data-title="Tilt the Room" data-art="media/music/tilt-still.webp" data-preview="media/music/tilt-preview.mp4" data-lyrics="[[0.12,&quot;One coin.&quot;],[1.79,&quot;&quot;],[3.92,&quot;Three balls.&quot;],[5.35,&quot;&quot;],[7.75,&quot;Watch this.&quot;],[8.96,&quot;&quot;],[16.25,&quot;Little bit of nickel in a red-hot slot&quot;],[18.15,&quot;Wrist like a spring, give it all I got&quot;],[20.1,&quot;Click-clack, kick back, straight up the track&quot;],[22.03,&quot;Hit the little yellow guy, he hits me back&quot;],[23.97,&quot;Two for the trouble and a ten for the trick&quot;],[25.88,&quot;Got a pocket full of tickets and a peppermint stick&quot;],[27.86,&quot;Lady at the counter says we’re closing soon&quot;],[29.79,&quot;Honey, keep the lights on, let me play one tune&quot;],[32.61,&quot;Hold it on the left&quot;],[34.69,&quot;Let it roll&quot;],[36.68,&quot;Everybody take one breath&quot;],[39.08,&quot;Go!&quot;],[39.61,&quot;Left flip, right flip, bang ba-boom!&quot;],[41.38,&quot;I don’t tilt the table, I tilt the room&quot;],[43.48,&quot;Ring that bell, wake the folks next door&quot;],[45.22,&quot;One little silver ball, one more, one more&quot;],[47.32,&quot;Left flip, right flip, bang ba-boom!&quot;],[49.1,&quot;I don’t tilt the table, I tilt the room&quot;],[51.34,&quot;&quot;],[72.24,&quot;Nine-nine-nine on the dial, don’t blink&quot;],[74.17,&quot;Red light winking at me, what do you think?&quot;],[76.2,&quot;Bank shot, jackpot, stuck on a screw&quot;],[78.14,&quot;Give it just a little bit of how-do-you-do&quot;],[80.03999999999999,&quot;Now the floor’s gone crooked and the band can’t stand&quot;],[82.05,&quot;Bass man’s hanging on with one free hand&quot;],[84.01,&quot;Lady at the counter puts a penny in the slot&quot;],[85.92,&quot;Steps up to the glass, says, “Is that all you got?”&quot;],[88.67,&quot;Hold it on the left&quot;],[90.78999999999999,&quot;Let it roll&quot;],[92.77000000000001,&quot;Everybody take one breath&quot;],[95.72999999999999,&quot;Shh…&quot;],[96.89,&quot;&quot;],[97.67,&quot;Left flip, right flip, bang ba-boom!&quot;],[99.44,&quot;I don’t tilt the table, I tilt the room&quot;],[101.53999999999999,&quot;Ring that bell, wake the folks next door&quot;],[103.28,&quot;One little silver ball, one more, one more&quot;],[105.38,&quot;Left flip, right flip, bang ba-boom!&quot;],[107.16,&quot;I don’t tilt the table, I tilt the room&quot;],[111.35,&quot;&quot;],[114.22,&quot;One more?&quot;],[115.65,&quot;&quot;],[118.12,&quot;One more!&quot;],[121.84,&quot;Tilt!&quot;],[122.95,&quot;&quot;]]" aria-current="true">
+      <a data-song href="media/music/tilt.mp3" data-seconds="129" data-title="Tilt the Room" data-art="media/music/tilt-still.webp" data-preview="media/music/tilt-preview.mp4" data-lyrics="[[0.12,&quot;One coin.&quot;],[1.79,&quot;&quot;],[3.92,&quot;Three balls.&quot;],[5.35,&quot;&quot;],[7.75,&quot;Watch this.&quot;],[8.96,&quot;&quot;],[16.25,&quot;Little bit of nickel in a red-hot slot&quot;],[18.15,&quot;Wrist like a spring, give it all I got&quot;],[20.1,&quot;Click-clack, kick back, straight up the track&quot;],[22.03,&quot;Hit the little yellow guy, he hits me back&quot;],[23.97,&quot;Two for the trouble and a ten for the trick&quot;],[25.88,&quot;Got a pocket full of tickets and a peppermint stick&quot;],[27.86,&quot;Lady at the counter says we’re closing soon&quot;],[29.79,&quot;Honey, keep the lights on, let me play one tune&quot;],[32.61,&quot;Hold it on the left&quot;],[34.69,&quot;Let it roll&quot;],[36.68,&quot;Everybody take one breath&quot;],[39.08,&quot;Go!&quot;],[39.61,&quot;Left flip, right flip, bang ba-boom!&quot;],[41.38,&quot;I don’t tilt the table, I tilt the room&quot;],[43.48,&quot;Ring that bell, wake the folks next door&quot;],[45.22,&quot;One little silver ball, one more, one more&quot;],[47.32,&quot;Left flip, right flip, bang ba-boom!&quot;],[49.1,&quot;I don’t tilt the table, I tilt the room&quot;],[51.34,&quot;&quot;],[72.24,&quot;Nine-nine-nine on the dial, don’t blink&quot;],[74.17,&quot;Red light winking at me, what do you think?&quot;],[76.2,&quot;Bank shot, jackpot, stuck on a screw&quot;],[78.14,&quot;Give it just a little bit of how-do-you-do&quot;],[80.03999999999999,&quot;Now the floor’s gone crooked and the band can’t stand&quot;],[82.05,&quot;Bass man’s hanging on with one free hand&quot;],[84.01,&quot;Lady at the counter puts a penny in the slot&quot;],[85.92,&quot;Steps up to the glass, says, “Is that all you got?”&quot;],[88.67,&quot;Hold it on the left&quot;],[90.78999999999999,&quot;Let it roll&quot;],[92.77000000000001,&quot;Everybody take one breath&quot;],[95.72999999999999,&quot;Shh…&quot;],[96.89,&quot;&quot;],[97.67,&quot;Left flip, right flip, bang ba-boom!&quot;],[99.44,&quot;I don’t tilt the table, I tilt the room&quot;],[101.53999999999999,&quot;Ring that bell, wake the folks next door&quot;],[103.28,&quot;One little silver ball, one more, one more&quot;],[105.38,&quot;Left flip, right flip, bang ba-boom!&quot;],[107.16,&quot;I don’t tilt the table, I tilt the room&quot;],[111.35,&quot;&quot;],[114.22,&quot;One more?&quot;],[115.65,&quot;&quot;],[118.12,&quot;One more!&quot;],[121.84,&quot;Tilt!&quot;],[122.95,&quot;&quot;]]">
         <img src="media/music/tilt.webp" width="44" height="44" alt="" loading="lazy">
         <span>Tilt the Room</span>
         <time datetime="PT129S">2:09</time>
@@ -1197,7 +1232,7 @@
     </div>
     <details class="credit"><summary>Instrument credits<svg aria-hidden="true" class="icon"><use href="#plus"/></svg></summary>
       <p>Paper Boat at Six · <a class="" href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano V3<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a> — Alexander Holm (<a class="" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>). Samples trimmed, pitched, sequenced, spatialised and mixed.
-      <a class="" href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a> — Versilian Studios (CC0).</p>
+      </p><p>Platform Zero and Paper Boat at Six · <a class="" href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a> — Versilian Studios (CC0).</p>
     </details>
   </section>
     <section id="about" class="wrapper band" aria-labelledby="about-title">

@@ -141,6 +141,8 @@
 
   // Keep the main and compact controls in sync with one audio element.
   const songs=all('[data-song]'), seek=$('#position');
+  const picker=$('.album-picker'), releases=all('#music [data-release]');
+  const choices=all('.album-picker button');
   let cues=[];
   let index=0, away=false, engaged=false, seeking=false;
   const format=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
@@ -163,6 +165,12 @@
   function select(i) {
     index=(i+songs.length)%songs.length;
     const a=songs[index], mv=a.nextElementSibling;
+    const record=a.closest('[data-release]');
+    for (const panel of releases) panel.hidden=panel!==record;
+    for (const button of choices) {
+      button.setAttribute('aria-pressed',String(button.getAttribute('aria-controls')===record.id));
+    }
+    $('#release-link').href=record.dataset.release;
     for(const item of songs) {
       if(item===a) item.setAttribute('aria-current','true');
       else item.removeAttribute('aria-current');
@@ -207,6 +215,21 @@
   }
   function toggle() {if (audio.paused) start(); else audio.pause();}
   const change=n=>{select(n);start();};
+  // The two EPs share a queue. Choosing a sleeve while paused must stay silent.
+  for (const button of choices) button.addEventListener('click',()=>{
+    const record=document.getElementById(button.getAttribute('aria-controls'));
+    if (!record.hidden) return;
+    const playing=!audio.paused && !audio.ended;
+    const first=songs.indexOf(record.querySelector('[data-song]'));
+    seeking=false;
+    if (playing) change(first);
+    else {
+      audio.removeAttribute('src');
+      audio.load();
+      $('#media-error').hidden=true;
+      select(first);
+    }
+  });
   songs.forEach((a,i)=>{
     a.setAttribute('aria-label',t('Play or pause','播放或暂停')+' · '+a.dataset.title);
     a.addEventListener('click',e=>{
@@ -264,5 +287,6 @@
     new IntersectionObserver(([entry])=>{away=!entry.isIntersecting;sync();}).observe($('.transport'));
   }
   select(0);
+  picker.hidden=false;
   $('.transport').hidden=false;
 })();

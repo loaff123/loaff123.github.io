@@ -18,9 +18,9 @@
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=7">
-  <link rel="stylesheet" href="media.css?v=7">
+  <link rel="stylesheet" href="media.css?v=8">
   <script defer src="ui.js?v=7"></script>
-  <script defer src="media.js?v=7"></script>
+  <script defer src="media.js?v=8"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -1145,21 +1145,26 @@
     </article></div>
 
   </div></section><section id="music" class="wrapper band" aria-labelledby="music-label">
-    <div class="media-head"><h2 id="music-label">音乐</h2><a class="" href="https://soundcloud.com/siyan-zhao/sets/night-shift">SoundCloud<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
+    <div class="media-head"><h2 id="music-label">音乐</h2>
+      <div class="album-picker" role="group" aria-label="选择唱片" hidden>
+        <button type="button" aria-controls="lost-and-found" aria-pressed="true"><img src="media/music/lost-and-found.webp" width="28" height="28" alt="" loading="lazy">失物招领</button>
+        <button type="button" aria-controls="night-shift" aria-pressed="false"><img src="media/music/tilt.webp" width="28" height="28" alt="" loading="lazy">夜班</button>
+      </div>
+      <a id="release-link" href="https://soundcloud.com/siyan-zhao/sets/lost-and-found">SoundCloud<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></div>
     <div class="album">
       <div class="album-art">
         <div class="screen">
-          <a id="sleeve" data-title="全场跟着晃" data-youtube="R6baXtGWS-g" data-bili="BV19zUizwEwS" data-part="1" href="https://www.bilibili.com/video/BV19zUizwEwS/?p=1" aria-label="观看音乐视频 · 全场跟着晃">
-            <img width="960" height="540" src="media/music/tilt-zh-still.webp" alt="" loading="lazy">
-            <video class="preview" data-clip="media/music/tilt-zh-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <a id="sleeve" data-title="夹克归你" data-youtube="RONpFQ83diE" data-bili="BV16hU7zREjR" data-part="1" href="https://www.bilibili.com/video/BV16hU7zREjR/?p=1" aria-label="观看音乐视频 · 夹克归你">
+            <img width="960" height="540" src="media/music/jacket-zh-still.webp" alt="" loading="lazy">
+            <video class="preview" data-clip="media/music/jacket-zh-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
             <span id="lyric" aria-hidden="true"></span>
           </a>
           <button class="try-clip" hidden aria-pressed="false">预览</button>
         </div>
         <div class="transport" hidden>
-          <div class="timeline"><span id="elapsed">0:00</span><input id="position" type="range" aria-label="播放进度" min="0" max="129" step="0.1" value="0"><span id="duration">2:09</span></div>
+          <div class="timeline"><span id="elapsed">0:00</span><input id="position" type="range" aria-label="播放进度" min="0" max="128" step="0.1" value="0"><span id="duration">2:08</span></div>
           <div class="controls">
-            <span id="song-index">01 / 03</span>
+            <span id="song-index">01 / 06</span>
             <div><button type="button" data-action="prev" aria-label="上一首"><svg aria-hidden="true" class="glyph prev" viewBox="0 0 24 24"><path d="M20 5v14L8 12ZM4 5h3v14H4z"/></svg></button><button type="button" data-action="play" aria-label="播放"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg aria-hidden="true" class="glyph pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><button type="button" data-action="next" aria-label="下一首"><svg aria-hidden="true" class="glyph next" viewBox="0 0 24 24"><path d="M4 5v14l12-7ZM17 5h3v14h-3z"/></svg></button></div>
             <button type="button" data-action="mute" aria-label="静音"><svg aria-hidden="true" class="glyph sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM15 8a5 5 0 0 1 0 8l-1-1.6a3 3 0 0 0 0-4.8ZM18 5a9 9 0 0 1 0 14l-1-1.6a7 7 0 0 0 0-10.8Z"/></svg><svg aria-hidden="true" class="glyph silent" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM15 8l3 3 3-3 1 1-3 3 3 3-1 1-3-3-3 3-1-1 3-3-3-3Z"/></svg></button>
           </div>
@@ -1168,11 +1173,41 @@
           <p role="alert" id="media-error" hidden>未能播放，请试试上方的 SoundCloud 专辑。</p>
         </div>
       </div>
-      <div class="record">
+      <div class="record" id="lost-and-found" data-release="https://soundcloud.com/siyan-zhao/sets/lost-and-found">
+        <h3>失物招领 <span>EP</span></h3>
+        <p>夹克口袋里藏着一盘磁带，旧语音里留着一道菜的做法。最后一张车票，通往零号站台。</p>
+        <div class="playlist">
+        <div class="track">
+          <a data-song href="media/music/jacket.mp3" data-seconds="128" data-title="夹克归你" data-art="media/music/jacket-zh-still.webp" data-preview="media/music/jacket-zh-preview.mp4" data-lyrics="[[0.472,&quot;一、二！&quot;],[1.712,&quot;&quot;],[1.912,&quot;一、二、三、四！&quot;],[3.632,&quot;&quot;],[9.722,&quot;你的书我放在街角那家店了&quot;],[12.622,&quot;&quot;],[13.012,&quot;靴子装在袋里，搁在门边&quot;],[15.812,&quot;&quot;],[16.222,&quot;刚说完两清，我就踩了刹车&quot;],[19.492,&quot;&quot;],[19.532,&quot;还有样东西我得拿回来&quot;],[22.422,&quot;&quot;],[22.932,&quot;红色里衬，左手边&quot;],[25.922,&quot;&quot;],[25.932,&quot;再找一遍，它可会躲了&quot;],[28.152,&quot;&quot;],[28.162,&quot;夹克归你，磁带还我&quot;],[31.092,&quot;&quot;],[31.122,&quot;就在暗扣坏了的那个口袋&quot;],[34.352,&quot;&quot;],[34.392,&quot;那是我爸用四轨机录的歌&quot;],[37.492,&quot;&quot;],[37.502,&quot;夹克归你，磁带还我&quot;],[42.382,&quot;&quot;],[43.732,&quot;他那年二十三，还跑着调&quot;],[46.742,&quot;&quot;],[46.912,&quot;在租来的屋里，弹着借来的贝斯&quot;],[49.982,&quot;&quot;],[50.102,&quot;有人咳了一声，他就笑了&quot;],[53.032,&quot;&quot;],[53.042,&quot;我又放了一遍，就为听这一下&quot;],[56.092,&quot;&quot;],[57.182,&quot;红色里衬，左手边&quot;],[60.092,&quot;&quot;],[60.112,&quot;再找一遍，它可会躲了&quot;],[62.452,&quot;&quot;],[62.472,&quot;夹克归你，磁带还我&quot;],[65.402,&quot;&quot;],[65.422,&quot;就在暗扣坏了的那个口袋&quot;],[68.612,&quot;&quot;],[68.632,&quot;那是我爸用四轨机录的歌&quot;],[71.772,&quot;&quot;],[71.792,&quot;夹克归你，磁带还我&quot;],[76.582,&quot;&quot;],[80.382,&quot;你能听见他问&quot;],[83.712,&quot;&quot;],[83.742,&quot;“这玩意儿开了吗？”&quot;],[86.672,&quot;&quot;],[86.732,&quot;然后他给大伙儿数了拍子&quot;],[90.122,&quot;&quot;],[90.152,&quot;他们就这么远去了&quot;],[94.052,&quot;&quot;],[94.192,&quot;一、二！&quot;],[95.592,&quot;&quot;],[95.682,&quot;一、二、三、四！&quot;],[97.452,&quot;&quot;],[99.862,&quot;夹克归你，磁带还我&quot;],[102.792,&quot;&quot;],[102.812,&quot;就在暗扣坏了的那个口袋&quot;],[106.012,&quot;&quot;],[106.052,&quot;那是我爸用四轨机录的歌&quot;],[109.192,&quot;&quot;],[109.202,&quot;夹克归你，磁带还我&quot;],[114.142,&quot;&quot;],[118.582,&quot;夹克归你&quot;],[121.502,&quot;&quot;],[121.532,&quot;磁带还我！&quot;],[126.162,&quot;&quot;]]" aria-current="true">
+            <img src="media/music/jacket.webp" width="44" height="44" alt="" loading="lazy">
+            <span>夹克归你</span>
+            <time datetime="PT128S">2:08</time>
+          </a>
+          <a class="mv" data-watch data-title="夹克归你" data-youtube="RONpFQ83diE" data-bili="BV16hU7zREjR" data-part="1" href="https://www.bilibili.com/video/BV16hU7zREjR/?p=1" aria-label="观看音乐视频 · 夹克归你"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>MV</a>
+        </div>
+        <div class="track">
+          <a data-song href="media/music/lemon.mp3" data-seconds="131" data-title="半个柠檬" data-art="media/music/lemon-zh-still.webp" data-preview="media/music/lemon-zh-preview.mp4" data-lyrics="[[1.24,&quot;我在纸袋上找到了你的号码&quot;],[5.77,&quot;&quot;],[7.16,&quot;就夹在面粉和茶叶中间&quot;],[10.8,&quot;&quot;],[11.97,&quot;还翻出一年前的一条留言&quot;],[16.11,&quot;&quot;],[17.46,&quot;你给我留了道菜的做法&quot;],[21.15,&quot;&quot;],[23.09,&quot;半个柠檬，一点点盐&quot;],[27.34,&quot;&quot;],[28.58,&quot;趁还没烧开，把火调小&quot;],[32.29,&quot;&quot;],[33.93,&quot;然后你叫了我的名字&quot;],[36.5,&quot;&quot;],[36.84,&quot;我又从头放了一遍&quot;],[39.09,&quot;&quot;],[39.23,&quot;半个柠檬，一点点盐&quot;],[43.27,&quot;&quot;],[45.45,&quot;手里一掂，就知道该放多少&quot;],[49.69,&quot;&quot;],[50.77,&quot;闻一闻，就知道还差几分钟&quot;],[54.56,&quot;&quot;],[56.07,&quot;我认得你窗外开过的那班车&quot;],[60.74,&quot;&quot;],[61.38,&quot;也认得那一声清脆的车铃&quot;],[64.97,&quot;&quot;],[65.74,&quot;半个柠檬，一点点盐&quot;],[69.91,&quot;&quot;],[71.14,&quot;趁还没烧开，把火调小&quot;],[74.99,&quot;&quot;],[76.32,&quot;然后你叫了我的名字&quot;],[78.99,&quot;&quot;],[79.31,&quot;我又从头放了一遍&quot;],[81.52,&quot;&quot;],[81.73,&quot;半个柠檬，一点点盐&quot;],[85.86,&quot;&quot;],[93.53,&quot;这道菜我闭着眼都会做&quot;],[96.98,&quot;&quot;],[97.44,&quot;舍不得删的，是最后那十秒&quot;],[101.74,&quot;&quot;],[102.88,&quot;半个柠檬，一点点盐&quot;],[107.24,&quot;&quot;],[113.46,&quot;然后你叫了我的名字&quot;],[116.97,&quot;&quot;],[118.38,&quot;我又从头放了一遍&quot;],[121.9,&quot;&quot;]]">
+            <img src="media/music/lemon.webp" width="44" height="44" alt="" loading="lazy">
+            <span>半个柠檬</span>
+            <time datetime="PT131S">2:11</time>
+          </a>
+          <a class="mv" data-watch data-title="半个柠檬" data-youtube="k0C6ejINdRE" data-bili="BV16hU7zREjR" data-part="2" href="https://www.bilibili.com/video/BV16hU7zREjR/?p=2" aria-label="观看音乐视频 · 半个柠檬"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>MV</a>
+        </div>
+        <div class="track">
+          <a data-song href="media/music/platform.mp3" data-seconds="132" data-title="零号站台" data-art="media/music/platform-zh-still.webp" data-preview="media/music/platform-zh-preview.mp4" data-lyrics="[]">
+            <img src="media/music/platform.webp" width="44" height="44" alt="" loading="lazy">
+            <span>零号站台</span>
+            <time datetime="PT132S">2:12</time>
+          </a>
+          <a class="mv" data-watch data-title="零号站台" data-youtube="LkTpuqMVEDs" data-bili="BV16hU7zREjR" data-part="3" href="https://www.bilibili.com/video/BV16hU7zREjR/?p=3" aria-label="观看音乐视频 · 零号站台"><svg aria-hidden="true" class="glyph play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>MV</a>
+        </div>
+        </div>
+      </div>
+      <div class="record" id="night-shift" data-release="https://soundcloud.com/siyan-zhao/sets/night-shift">
         <h3>夜班 <span>EP</span></h3>
         <p>第一枚硬币投进弹珠机，第二枚投进 13 号烘干机。天亮了，纸船下水了。</p>
         <div class="playlist"><div class="track">
-      <a data-song href="media/music/tilt.mp3" data-seconds="129" data-title="全场跟着晃" data-art="media/music/tilt-zh-still.webp" data-preview="media/music/tilt-zh-preview.mp4" data-lyrics="[[0.12,&quot;一枚硬币。&quot;],[1.79,&quot;&quot;],[3.92,&quot;三颗球。&quot;],[5.35,&quot;&quot;],[7.75,&quot;看好了。&quot;],[8.96,&quot;&quot;],[16.25,&quot;塞枚硬币，投币口烫手&quot;],[18.15,&quot;手腕像弹簧，攒足劲儿放手&quot;],[20.1,&quot;咔嗒，回弹，沿着轨道冲&quot;],[22.03,&quot;撞上小黄桩，它还我一拳&quot;],[23.97,&quot;闯祸两分，耍花招十分&quot;],[25.88,&quot;兜里塞满奖票，还有根薄荷糖&quot;],[27.86,&quot;柜台大姐说，要打烊啦&quot;],[29.79,&quot;好姐姐，先别关灯，让我再弹一曲吧&quot;],[32.61,&quot;左边，先稳住&quot;],[34.69,&quot;松手，让它滚&quot;],[36.68,&quot;所有人，深吸一口气&quot;],[39.08,&quot;走！&quot;],[39.61,&quot;左一下，右一下，砰砰嘭！&quot;],[41.38,&quot;我没晃球台，是全场跟着晃&quot;],[43.48,&quot;叮铃一响，吵醒隔壁街坊&quot;],[45.22,&quot;一颗小银球，再来一局，再来一局&quot;],[47.32,&quot;左一下，右一下，砰砰嘭！&quot;],[49.1,&quot;我没晃球台，是全场跟着晃&quot;],[51.34,&quot;&quot;],[72.24,&quot;九、九、九，盯住计分板&quot;],[74.17,&quot;红灯冲我眨眼，你怎么看？&quot;],[76.2,&quot;反弹，大奖！偏偏卡在螺丝上&quot;],[78.14,&quot;轻轻敲两下，打个招呼&quot;],[80.03999999999999,&quot;地板一歪，乐队都站不稳&quot;],[82.05,&quot;贝斯手腾出一只手，死死抓住不放&quot;],[84.01,&quot;柜台大姐也投了枚硬币&quot;],[85.92,&quot;她往球台前一站，“你就这点本事？”&quot;],[88.67,&quot;左边，先稳住&quot;],[90.78999999999999,&quot;松手，让它滚&quot;],[92.77000000000001,&quot;所有人，深吸一口气&quot;],[95.72999999999999,&quot;嘘……&quot;],[96.89,&quot;&quot;],[97.67,&quot;左一下，右一下，砰砰嘭！&quot;],[99.44,&quot;我没晃球台，是全场跟着晃&quot;],[101.53999999999999,&quot;叮铃一响，吵醒隔壁街坊&quot;],[103.28,&quot;一颗小银球，再来一局，再来一局&quot;],[105.38,&quot;左一下，右一下，砰砰嘭！&quot;],[107.16,&quot;我没晃球台，是全场跟着晃&quot;],[111.35,&quot;&quot;],[114.22,&quot;再来一局？&quot;],[115.65,&quot;&quot;],[118.12,&quot;再来一局！&quot;],[121.84,&quot;晃台犯规！&quot;],[122.95,&quot;&quot;]]" aria-current="true">
+      <a data-song href="media/music/tilt.mp3" data-seconds="129" data-title="全场跟着晃" data-art="media/music/tilt-zh-still.webp" data-preview="media/music/tilt-zh-preview.mp4" data-lyrics="[[0.12,&quot;一枚硬币。&quot;],[1.79,&quot;&quot;],[3.92,&quot;三颗球。&quot;],[5.35,&quot;&quot;],[7.75,&quot;看好了。&quot;],[8.96,&quot;&quot;],[16.25,&quot;塞枚硬币，投币口烫手&quot;],[18.15,&quot;手腕像弹簧，攒足劲儿放手&quot;],[20.1,&quot;咔嗒，回弹，沿着轨道冲&quot;],[22.03,&quot;撞上小黄桩，它还我一拳&quot;],[23.97,&quot;闯祸两分，耍花招十分&quot;],[25.88,&quot;兜里塞满奖票，还有根薄荷糖&quot;],[27.86,&quot;柜台大姐说，要打烊啦&quot;],[29.79,&quot;好姐姐，先别关灯，让我再弹一曲吧&quot;],[32.61,&quot;左边，先稳住&quot;],[34.69,&quot;松手，让它滚&quot;],[36.68,&quot;所有人，深吸一口气&quot;],[39.08,&quot;走！&quot;],[39.61,&quot;左一下，右一下，砰砰嘭！&quot;],[41.38,&quot;我没晃球台，是全场跟着晃&quot;],[43.48,&quot;叮铃一响，吵醒隔壁街坊&quot;],[45.22,&quot;一颗小银球，再来一局，再来一局&quot;],[47.32,&quot;左一下，右一下，砰砰嘭！&quot;],[49.1,&quot;我没晃球台，是全场跟着晃&quot;],[51.34,&quot;&quot;],[72.24,&quot;九、九、九，盯住计分板&quot;],[74.17,&quot;红灯冲我眨眼，你怎么看？&quot;],[76.2,&quot;反弹，大奖！偏偏卡在螺丝上&quot;],[78.14,&quot;轻轻敲两下，打个招呼&quot;],[80.03999999999999,&quot;地板一歪，乐队都站不稳&quot;],[82.05,&quot;贝斯手腾出一只手，死死抓住不放&quot;],[84.01,&quot;柜台大姐也投了枚硬币&quot;],[85.92,&quot;她往球台前一站，“你就这点本事？”&quot;],[88.67,&quot;左边，先稳住&quot;],[90.78999999999999,&quot;松手，让它滚&quot;],[92.77000000000001,&quot;所有人，深吸一口气&quot;],[95.72999999999999,&quot;嘘……&quot;],[96.89,&quot;&quot;],[97.67,&quot;左一下，右一下，砰砰嘭！&quot;],[99.44,&quot;我没晃球台，是全场跟着晃&quot;],[101.53999999999999,&quot;叮铃一响，吵醒隔壁街坊&quot;],[103.28,&quot;一颗小银球，再来一局，再来一局&quot;],[105.38,&quot;左一下，右一下，砰砰嘭！&quot;],[107.16,&quot;我没晃球台，是全场跟着晃&quot;],[111.35,&quot;&quot;],[114.22,&quot;再来一局？&quot;],[115.65,&quot;&quot;],[118.12,&quot;再来一局！&quot;],[121.84,&quot;晃台犯规！&quot;],[122.95,&quot;&quot;]]">
         <img src="media/music/tilt.webp" width="44" height="44" alt="" loading="lazy">
         <span>全场跟着晃</span>
         <time datetime="PT129S">2:09</time>
@@ -1197,7 +1232,7 @@
     </div>
     <details class="credit"><summary>乐器采样署名<svg aria-hidden="true" class="icon"><use href="#plus"/></svg></summary>
       <p>清晨六点的纸船 · <a class="" href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano V3<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a> — Alexander Holm (<a class="" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>). 采样经过裁切、移调、编排、空间处理和混音。
-      <a class="" href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a> — Versilian Studios (CC0).</p>
+      </p><p>《零号站台》和《清晨六点的纸船》 · <a class="" href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a> — Versilian Studios (CC0).</p>
     </details>
   </section>
     <section id="about" class="wrapper band" aria-labelledby="about-title">
