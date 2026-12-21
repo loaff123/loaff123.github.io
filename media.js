@@ -9,6 +9,7 @@
   const cinema = $('#cinema'), audio = $('#audio'), mini = $('#mini');
   const covers = all('.preview');
   const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const allowMotion = () => motion.matches && !navigator.connection?.saveData;
   let active, pending;
   const sleeve=$('#sleeve'), lyric=$('#lyric');
 
@@ -31,6 +32,7 @@
     if (!manual && !audio.paused && sleeve.contains(video)) return;
     const request = active = {video,button,manual};
     video.muted = true;
+    if (video===hero) video.loop=!touch.matches;
     if (video.getAttribute('src')!==video.dataset.clip) video.src=video.dataset.clip;
     else video.currentTime=0;
     video.play().then(()=>{
@@ -48,17 +50,17 @@
   for (const video of covers) {
     const box = video.closest('.screen,.art,.showcase');
     const featured = video.hasAttribute('data-feature-clip');
-    const enabled = () => !featured || !!box.closest('#work.selected');
     const button = box.querySelector('.try-clip');
     box.addEventListener('pointerenter',event=>{
-      if (!fine.matches || event.pointerType==='touch' || !motion.matches || navigator.connection?.saveData) return;
-      if (!enabled() || !video.dataset.clip || active?.video===video) return;
+      if (!fine.matches || event.pointerType==='touch' || !allowMotion()) return;
+      if (!video.dataset.clip || active?.video===video) return;
       clearTimeout(pending);
       pending=setTimeout(()=>{
-        if (enabled() && box.matches(':hover')) preview(video,button);
+        if (allowMotion() && box.matches(':hover')) preview(video,button);
       },featured ? 250 : 300);
     });
-    box.addEventListener('pointerleave',()=>{
+    box.addEventListener('pointerleave',event=>{
+      if (event.pointerType==='touch') return;
       clearTimeout(pending);
       if (active?.video===video && !active.manual) stopClip();
     });
@@ -69,13 +71,69 @@
     video.addEventListener('error',()=>{ if(active?.video===video) stopClip(); });
     offscreen?.observe(video);
   }
-  // Changing view can move a card without a pointerleave event.
-  const work=$('#work');
-  new MutationObserver(()=>{
-    if (!work.classList.contains('selected') && active?.video.hasAttribute('data-feature-clip')) stopClip();
-  }).observe(work,{attributes:true,attributeFilter:['class']});
-  motion.addEventListener('change',stopClip);
-  document.addEventListener('visibilitychange',()=>{if (document.hidden) stopClip();});
+  // Touch previews share the hover player. Only the hero and the six large
+  // covers participate. On a phone the compact catalogue stays still.
+  const work=$('#work'), hero=$('.showcase video');
+  const featured=all('[data-feature-clip]');
+  const touch=matchMedia('(hover: none) and (pointer: coarse)');
+  let scrollFrame, focusClip;
+  function centeredClip() {
+    if (!touch.matches || !allowMotion() || document.hidden ||
+        active?.manual || document.querySelector('dialog[open]')) return null;
+    const center=innerHeight/2;
+    const rect=hero.getBoundingClientRect();
+    const visible=Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);
+    const heroCenter=rect.top+rect.height/2;
+    let best=heroCenter>center*.5 && visible>=rect.height*.55 ? hero : null;
+    if (!work.classList.contains('selected')) return best;
+    let distance=best ? Math.abs(heroCenter-center) : center*.57;
+    for (const video of featured) {
+      const box=video.parentElement.getBoundingClientRect();
+      const delta=Math.abs(box.top+box.height/2-center);
+      if (box.height && delta<distance) {
+        best=video;
+        distance=delta;
+      }
+    }
+    return best;
+  }
+  function followScroll() {
+    scrollFrame=0;
+    if (!touch.matches) return;
+    const next=centeredClip();
+    if (focusClip!==next) {
+      if (focusClip && active?.video===focusClip) stopClip();
+      focusClip=next;
+    }
+    clearTimeout(pending);
+    if (!next || active?.video===next) return;
+    // Let a swipe finish before fetching any video. A completed clip remains
+    // in place until its cover leaves focus, so small scrolls don't replay it.
+    pending=setTimeout(()=>{
+      if (centeredClip()===next) preview(next);
+    },500);
+  }
+  function queueScroll() {
+    if (touch.matches && !scrollFrame) scrollFrame=requestAnimationFrame(followScroll);
+  }
+  function resetPreviews() {
+    stopClip();
+    focusClip=null;
+    queueScroll();
+  }
+  window.addEventListener('scroll',queueScroll,{passive:true});
+  window.addEventListener('resize',queueScroll);
+  window.addEventListener('pageshow',queueScroll);
+  window.addEventListener('pagehide',stopClip);
+  touch.addEventListener('change',resetPreviews);
+  navigator.connection?.addEventListener?.('change',()=>{
+    if (navigator.connection.saveData && !active?.manual) stopClip();
+  });
+  motion.addEventListener('change',resetPreviews);
+  document.addEventListener('visibilitychange',resetPreviews);
+  // Switching views moves the same cards and may not fire pointerleave.
+  new MutationObserver(resetPreviews).observe(work,{attributes:true,attributeFilter:['class']});
+  queueScroll();
   document.addEventListener('keydown',e=>{if(e.key==='Escape') stopClip();});
 
   // A single modal for local files and provider players. Always offer a direct link.
@@ -215,7 +273,7 @@
   }
   function toggle() {if (audio.paused) start(); else audio.pause();}
   const change=n=>{select(n);start();};
-  // The two EPs share a queue. Choosing a sleeve while paused must stay silent.
+  // All EPs share a queue. Choosing a sleeve while paused must stay silent.
   for (const button of choices) button.addEventListener('click',()=>{
     const record=document.getElementById(button.getAttribute('aria-controls'));
     if (!record.hidden) return;
