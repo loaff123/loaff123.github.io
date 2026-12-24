@@ -17,9 +17,9 @@
   <link rel="alternate" hreflang="zh-Hans" href="zh.html">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=11">
+  <link rel="stylesheet" href="site.css?v=12">
   <link rel="stylesheet" href="media.css?v=10">
-  <script defer src="ui.js?v=11"></script>
+  <script defer src="ui.js?v=12"></script>
   <script defer src="media.js?v=11"></script>
 </head>
 <body id="top">
@@ -1075,12 +1075,81 @@
     </section>
     <section class="wrapper band" id="open-source" aria-labelledby="oss">
       <h2 id="oss">开源贡献</h2>
-      <div class="patch">
+      <div class="oss-stats">
+        <p>在 <strong>60+ 个仓库</strong> 中，已有 <strong>100+ 个 PR</strong> 被合并</p>
+        <a href="https://github.com/search?q=author%3Aloaff123+is%3Apr+is%3Amerged+is%3Apublic+-user%3Aloaff123&amp;type=pullrequests">在 GitHub 查看<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+      </div>
+      <div class="case-tabs" role="tablist" aria-label="已合并的改动" hidden>
+        <button type="button" role="tab" aria-selected="true" id="tab-jimp" aria-controls="case-jimp" tabindex="0">Jimp</button>
+        <button type="button" role="tab" aria-selected="false" id="tab-pyecharts" aria-controls="case-pyecharts" tabindex="-1">pyecharts</button>
+        <button type="button" role="tab" aria-selected="false" id="tab-pytables" aria-controls="case-pytables" tabindex="-1">PyTables</button>
+        <button type="button" role="tab" aria-selected="false" id="tab-networkit" aria-controls="case-networkit" tabindex="-1">NetworKit</button>
+      </div>
+      <div class="patch" id="case-jimp" role="tabpanel" aria-labelledby="tab-jimp">
         <div class="explain">
-          <p class="kicker">NetworKit #1533</p>
+          <div class="kicker">Jimp #1597 <a class="stars" href="https://github.com/jimp-dev/jimp" aria-label="Jimp · 14.7k GitHub stars"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path stroke-linejoin="round" d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z"/></svg>14.7k</a></div>
+          <h3>蒙版多擦掉了一个像素</h3>
+          <p>蒙版向右移一格，只该擦掉中间的像素。Jimp 读到了刚改过的值，连最右边的像素也擦掉了。我让它在读写可能冲突时先复制原蒙版。</p>
+          <a href="https://github.com/jimp-dev/jimp/pull/1597">查看已合并的 PR<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+        <div class="graph">
+          <div class="mask-demo">
+            <div class="opacities"><span>0 · 透明</span><span>255 · 不透明</span></div>
+            <div class="pixels"><span>原图</span><b class="pixel clear">0</b><b class="pixel">255</b><b class="pixel">255</b></div>
+            <label class="mask-shift"><span>右移蒙版</span><input type="range" min="0" max="2" value="1" step="1" id="mask-offset" disabled><span id="offset-value">+1 px</span></label>
+            <div class="pixels result"><span>结果</span><b class="pixel clear">0</b><b class="pixel clear">0</b><b class="pixel">255</b></div>
+          </div>
+          <div class="compare">
+            <div class="switch" role="group" aria-label="对比结果" hidden><button data-state="before" aria-pressed="false">修复前</button><button data-state="after" aria-pressed="true">修复后</button></div>
+            <output data-before="0 个可见" data-after="1 个可见">1 个可见</output>
+          </div>
+        </div>
+      </div>
+      <div class="patch" id="case-pyecharts" role="tabpanel" aria-labelledby="tab-pyecharts">
+        <div class="explain">
+          <div class="kicker">pyecharts #2494 <a class="stars" href="https://github.com/pyecharts/pyecharts" aria-label="pyecharts · 15.8k GitHub stars"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path stroke-linejoin="round" d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z"/></svg>15.8k</a></div>
+          <h3>数据没错，标签却错了</h3>
+          <p>A 组没有数据，却在箱线图里占了两个位置。B 组移到了 C 的标签下，C 组则失去了标签。我让每组只占一格，也修复了样本只有一两个值时的四分位数计算。</p>
+          <a href="https://github.com/pyecharts/pyecharts/pull/2494">查看已合并的 PR<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+        <div class="graph">
+          <svg class="box-demo" viewBox="0 0 360 190" role="img" aria-label="A 组为空，两个箱体分别属于 B 组和 C 组。">
+            <path d="M32 154H344" stroke="#d5dce5"/><text x="15" y="159">1</text><path d="M32 111H344" stroke="#d5dce5"/><text x="15" y="116">4</text><path d="M32 68H344" stroke="#d5dce5"/><text x="15" y="73">7</text><path d="M32 25H344" stroke="#d5dce5"/><text x="15" y="30">10</text>
+            <g class="ticks"><text x="84" y="180">A</text><text x="188" y="180">B</text><text x="292" y="180">C</text></g>
+            <g class="ticks-extra"><text x="71" y="180">A</text><text x="149" y="180">B</text><text x="227" y="180">C</text><text x="305" y="180">—</text></g>
+            <g class="box-B" transform="translate(188 111)" stroke="#125bd8" stroke-width="2"><path d="M-12 -43H12 M0 -43V43 M-12 43H12"/><rect x="-24" y="-29" width="48" height="58" rx="4" fill="#cee4ff"/><path d="M-24 0H24"/><text y="-55" stroke="none">B</text></g><g class="box-C" transform="translate(292 68)" stroke="#067964" stroke-width="2"><path d="M-12 -43H12 M0 -43V43 M-12 43H12"/><rect x="-24" y="-29" width="48" height="58" rx="4" fill="#c0ebdf"/><path d="M-24 0H24"/><text y="-55" stroke="none">C</text></g>
+          </svg>
+          <div class="compare">
+            <div class="switch" role="group" aria-label="对比结果" hidden><button data-state="before" aria-pressed="false">修复前</button><button data-state="after" aria-pressed="true">修复后</button></div>
+            <output data-before="4 个位置" data-after="3 个位置">3 个位置</output>
+          </div>
+        </div>
+      </div>
+      <div class="patch" id="case-pytables" role="tabpanel" aria-labelledby="tab-pytables">
+        <div class="explain">
+          <div class="kicker">PyTables #1459 <a class="stars" href="https://github.com/PyTables/PyTables" aria-label="PyTables · 1.4k GitHub stars"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path stroke-linejoin="round" d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z"/></svg>1.4k</a></div>
+          <h3>5 × 5 为什么只得到 4 对？</h3>
+          <p>两层循环遍历同样的五行数据，却共用一个游标。内层循环读完了后四行，外层就只剩第一行。我让每个迭代器独立记录位置，并使用各自的读取缓冲区。</p>
+          <a href="https://github.com/PyTables/PyTables/pull/1459">查看已合并的 PR<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+        <div class="graph">
+          <svg class="pairs" viewBox="0 0 320 205" role="img" aria-label="每格对应外层和内层各取一行的组合。">
+            <text x="171" y="15">内层循环</text><text transform="translate(49 123) rotate(-90)">外层循环</text>
+            <text x="103" y="38">1</text><text x="73" y="65">1</text><text x="137" y="38">2</text><text x="73" y="97">2</text><text x="171" y="38">3</text><text x="73" y="129">3</text><text x="205" y="38">4</text><text x="73" y="161">4</text><text x="239" y="38">5</text><text x="73" y="193">5</text>
+            <rect x="88" y="46" width="30" height="28" rx="5"/><rect class="kept" x="122" y="46" width="30" height="28" rx="5"/><rect class="kept" x="156" y="46" width="30" height="28" rx="5"/><rect class="kept" x="190" y="46" width="30" height="28" rx="5"/><rect class="kept" x="224" y="46" width="30" height="28" rx="5"/><rect x="88" y="78" width="30" height="28" rx="5"/><rect x="122" y="78" width="30" height="28" rx="5"/><rect x="156" y="78" width="30" height="28" rx="5"/><rect x="190" y="78" width="30" height="28" rx="5"/><rect x="224" y="78" width="30" height="28" rx="5"/><rect x="88" y="110" width="30" height="28" rx="5"/><rect x="122" y="110" width="30" height="28" rx="5"/><rect x="156" y="110" width="30" height="28" rx="5"/><rect x="190" y="110" width="30" height="28" rx="5"/><rect x="224" y="110" width="30" height="28" rx="5"/><rect x="88" y="142" width="30" height="28" rx="5"/><rect x="122" y="142" width="30" height="28" rx="5"/><rect x="156" y="142" width="30" height="28" rx="5"/><rect x="190" y="142" width="30" height="28" rx="5"/><rect x="224" y="142" width="30" height="28" rx="5"/><rect x="88" y="174" width="30" height="28" rx="5"/><rect x="122" y="174" width="30" height="28" rx="5"/><rect x="156" y="174" width="30" height="28" rx="5"/><rect x="190" y="174" width="30" height="28" rx="5"/><rect x="224" y="174" width="30" height="28" rx="5"/>
+          </svg>
+          <div class="compare">
+            <div class="switch" role="group" aria-label="对比结果" hidden><button data-state="before" aria-pressed="false">修复前</button><button data-state="after" aria-pressed="true">修复后</button></div>
+            <output data-before="4 对" data-after="25 对">25 对</output>
+          </div>
+        </div>
+      </div>
+      <div class="patch" id="case-networkit" role="tabpanel" aria-labelledby="tab-networkit">
+        <div class="explain">
+          <div class="kicker">NetworKit #1533 <a class="stars" href="https://github.com/networkit/networkit" aria-label="NetworKit · 891 GitHub stars"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path stroke-linejoin="round" d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z"/></svg>891</a></div>
           <h3>边还在，权重去哪了？</h3>
-          <p>导入图数据后，三条边都在，小数权重却全变成了零。我修正了小数的读取方式，并给两种导入方法补上了回归测试。</p>
-          <a class="" href="https://github.com/networkit/networkit/pull/1533">查看已合并的改动<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <p>图数据导入后，三条边都在，权重却全变成了零。导入器把小数权重当成了整数。我改用浮点数保留权重，并给两种导入方法补上了回归测试。</p>
+          <a href="https://github.com/networkit/networkit/pull/1533">查看已合并的 PR<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
         </div>
         <div class="graph">
           <svg viewBox="0 0 320 180" role="img" aria-label="三条带权重的边">
@@ -1089,12 +1158,12 @@
             <g class="labels" text-anchor="middle"><text x="105" y="91">0.25</text><text x="215" y="91">0.50</text><text x="160" y="152">0.75</text></g>
           </svg>
           <div class="compare">
-            <div class="switch" hidden><button data-state="before" aria-pressed="false">修复前</button><button data-state="after" aria-pressed="true">修复后</button></div>
-            <output id="sum">合计 1.50</output>
+            <div class="switch" role="group" aria-label="对比结果" hidden><button data-state="before" aria-pressed="false">修复前</button><button data-state="after" aria-pressed="true">修复后</button></div>
+            <output id="sum" data-before="合计 0.00" data-after="合计 1.50">合计 1.50</output>
           </div>
         </div>
       </div>
-      <details><summary>另有 5 项已合并的改动<svg aria-hidden="true" class="icon"><use href="#plus"/></svg></summary><ul><li><a class="" href="https://github.com/PyTables/PyTables/pull/1355">PyTables #1355<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>修复 Table.append 写入问题。跨字节序时保留字段值，从带步长的 NumPy 视图中复制正确的行。</p>
+      <details><summary>更多已合并的 PR<svg aria-hidden="true" class="icon"><use href="#plus"/></svg></summary><ul><li><a class="" href="https://github.com/PyTables/PyTables/pull/1355">PyTables #1355<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>修复 Table.append 写入问题。跨字节序时保留字段值，从带步长的 NumPy 视图中复制正确的行。</p>
       <span>已合并</span></li><li><a class="" href="https://github.com/python-quantities/python-quantities/pull/275">python-quantities #275<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>修正了相差 1,000 倍的换算错误。1 克力（pond）等于 0.00980665 牛顿。</p>
       <a class="" href="https://github.com/python-quantities/python-quantities/blob/v0.17.0/CHANGES.rst#L14">v0.17.0<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></li><li><a class="" href="https://github.com/h5netcdf/h5netcdf/pull/327">h5netcdf #327<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>修复读取 HDF5 对象引用和区域引用属性时触发的 TypeError。</p>
       <a class="" href="https://github.com/h5netcdf/h5netcdf/blob/v1.8.3/CHANGELOG.rst#L7">v1.8.3<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></li><li><a class="" href="https://github.com/Unidata/netcdf4-python/pull/1503">netCDF4-Python #1503<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>修复写入数值属性时，数组与本机字节序不同导致的数值变化。</p>

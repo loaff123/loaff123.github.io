@@ -190,13 +190,66 @@
     showQuote();
   }
 
-  const states = all('[data-state]');
-  $('.switch').hidden = false;
-  states.forEach(button=>button.addEventListener('click',()=>{
-    states.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    const before = button.dataset.state === 'before';
-    $('.graph').classList.toggle('before',before);
-    all('.labels text').forEach((el,i)=>{el.textContent=before?'0.00':((i+1)*0.25).toFixed(2);});
-    $('#sum').textContent=(zh?'合计 ':'Total ')+(before?'0.00':'1.50');
-  }));
+  const caseTabs = all('.case-tabs button');
+  const panels = caseTabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+  function showCase(index) {
+    caseTabs.forEach((tab,i)=>{
+      tab.setAttribute('aria-selected',String(i===index));
+      tab.tabIndex=i===index ? 0 : -1;
+      panels[i].hidden=i!==index;
+    });
+  }
+  caseTabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>showCase(i));
+    tab.addEventListener('keydown',e=>{
+      const count=caseTabs.length;
+      const dest={ArrowLeft:(i+count-1)%count,ArrowRight:(i+1)%count,Home:0,End:count-1}[e.key];
+      if (dest===undefined) return;
+      e.preventDefault();
+      showCase(dest);
+      caseTabs[dest].focus();
+    });
+  });
+  showCase(0);
+  $('.case-tabs').hidden=false;
+
+  // The three white pixels from Jimp #1597 differ only in opacity.
+  const shift=$('#mask-offset');
+  function updateMask() {
+    const offset=Number(shift.value);
+    const original=[0,255,255], result=original.slice();
+    const mask=$('#case-jimp .before') ? result : original;
+    for (let i=offset;i<result.length;i++) {
+      result[i]=Math.round(result[i]*mask[i-offset]/255);
+    }
+    $('#offset-value').textContent='+'+offset+' px';
+    shift.setAttribute('aria-valuetext',offset+(zh?' 像素':' px'));
+    all('.result .pixel').forEach((pixel,i)=>{
+      pixel.textContent=result[i];
+      pixel.classList.toggle('clear',result[i]===0);
+    });
+    const count=result.filter(Boolean).length;
+    $('#case-jimp output').textContent=zh?count+' 个可见':count+' visible';
+  }
+  shift.disabled=false;
+  shift.addEventListener('input',updateMask);
+  updateMask();
+  for (const panel of panels) {
+    const graph=panel.querySelector('.graph');
+    const controls=panel.querySelector('.switch');
+    const output=panel.querySelector('output');
+    controls.hidden=false;
+    controls.addEventListener('click',event=>{
+      const choice=event.target.closest('button');
+      if (!choice) return;
+      for(const b of controls.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b===choice));
+      const state=choice.dataset.state;
+      graph.classList.toggle('before',state==='before');
+      if (panel.contains(shift)) updateMask();
+      else output.textContent=output.dataset[state];
+      graph.querySelectorAll('.labels text').forEach((el,i)=>{
+        el.textContent=state==='before'?'0.00':((i+1)*0.25).toFixed(2);
+      });
+    });
+  }
 })();

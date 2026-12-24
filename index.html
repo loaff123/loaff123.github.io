@@ -17,9 +17,9 @@
   <link rel="alternate" hreflang="zh-Hans" href="zh.html">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=11">
+  <link rel="stylesheet" href="site.css?v=12">
   <link rel="stylesheet" href="media.css?v=10">
-  <script defer src="ui.js?v=11"></script>
+  <script defer src="ui.js?v=12"></script>
   <script defer src="media.js?v=11"></script>
 </head>
 <body id="top">
@@ -1075,12 +1075,81 @@
     </section>
     <section class="wrapper band" id="open-source" aria-labelledby="oss">
       <h2 id="oss">Open source</h2>
-      <div class="patch">
+      <div class="oss-stats">
+        <p><strong>100+ merged pull requests</strong> across <strong>60+ repositories</strong></p>
+        <a href="https://github.com/search?q=author%3Aloaff123+is%3Apr+is%3Amerged+is%3Apublic+-user%3Aloaff123&amp;type=pullrequests">View on GitHub<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+      </div>
+      <div class="case-tabs" role="tablist" aria-label="Merged pull requests" hidden>
+        <button type="button" role="tab" aria-selected="true" id="tab-jimp" aria-controls="case-jimp" tabindex="0">Jimp</button>
+        <button type="button" role="tab" aria-selected="false" id="tab-pyecharts" aria-controls="case-pyecharts" tabindex="-1">pyecharts</button>
+        <button type="button" role="tab" aria-selected="false" id="tab-pytables" aria-controls="case-pytables" tabindex="-1">PyTables</button>
+        <button type="button" role="tab" aria-selected="false" id="tab-networkit" aria-controls="case-networkit" tabindex="-1">NetworKit</button>
+      </div>
+      <div class="patch" id="case-jimp" role="tabpanel" aria-labelledby="tab-jimp">
         <div class="explain">
-          <p class="kicker">NetworKit #1533</p>
+          <div class="kicker">Jimp #1597 <a class="stars" href="https://github.com/jimp-dev/jimp" aria-label="Jimp · 14.7k GitHub stars"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path stroke-linejoin="round" d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z"/></svg>14.7k</a></div>
+          <h3>When a mask erases too much</h3>
+          <p>A one-pixel shift should erase just the middle pixel. Jimp erased the last one too because it read a value it had just overwritten. I made it copy the mask when reads and writes could overlap.</p>
+          <a href="https://github.com/jimp-dev/jimp/pull/1597">View merged pull request<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+        <div class="graph">
+          <div class="mask-demo">
+            <div class="opacities"><span>0 · Transparent</span><span>255 · Opaque</span></div>
+            <div class="pixels"><span>Original</span><b class="pixel clear">0</b><b class="pixel">255</b><b class="pixel">255</b></div>
+            <label class="mask-shift"><span>Shift mask</span><input type="range" min="0" max="2" value="1" step="1" id="mask-offset" disabled><span id="offset-value">+1 px</span></label>
+            <div class="pixels result"><span>Result</span><b class="pixel clear">0</b><b class="pixel clear">0</b><b class="pixel">255</b></div>
+          </div>
+          <div class="compare">
+            <div class="switch" role="group" aria-label="Compare results" hidden><button data-state="before" aria-pressed="false">Before</button><button data-state="after" aria-pressed="true">After</button></div>
+            <output data-before="0 visible" data-after="1 visible">1 visible</output>
+          </div>
+        </div>
+      </div>
+      <div class="patch" id="case-pyecharts" role="tabpanel" aria-labelledby="tab-pyecharts">
+        <div class="explain">
+          <div class="kicker">pyecharts #2494 <a class="stars" href="https://github.com/pyecharts/pyecharts" aria-label="pyecharts · 15.8k GitHub stars"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path stroke-linejoin="round" d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z"/></svg>15.8k</a></div>
+          <h3>The right data under the wrong label</h3>
+          <p>Group A had no data but took up two slots in the box plot. B moved to C, and C lost its label. I kept one slot per group and fixed quartiles for samples of just one or two values.</p>
+          <a href="https://github.com/pyecharts/pyecharts/pull/2494">View merged pull request<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+        <div class="graph">
+          <svg class="box-demo" viewBox="0 0 360 190" role="img" aria-label="A is empty. Two boxes belong under B and C.">
+            <path d="M32 154H344" stroke="#d5dce5"/><text x="15" y="159">1</text><path d="M32 111H344" stroke="#d5dce5"/><text x="15" y="116">4</text><path d="M32 68H344" stroke="#d5dce5"/><text x="15" y="73">7</text><path d="M32 25H344" stroke="#d5dce5"/><text x="15" y="30">10</text>
+            <g class="ticks"><text x="84" y="180">A</text><text x="188" y="180">B</text><text x="292" y="180">C</text></g>
+            <g class="ticks-extra"><text x="71" y="180">A</text><text x="149" y="180">B</text><text x="227" y="180">C</text><text x="305" y="180">—</text></g>
+            <g class="box-B" transform="translate(188 111)" stroke="#125bd8" stroke-width="2"><path d="M-12 -43H12 M0 -43V43 M-12 43H12"/><rect x="-24" y="-29" width="48" height="58" rx="4" fill="#cee4ff"/><path d="M-24 0H24"/><text y="-55" stroke="none">B</text></g><g class="box-C" transform="translate(292 68)" stroke="#067964" stroke-width="2"><path d="M-12 -43H12 M0 -43V43 M-12 43H12"/><rect x="-24" y="-29" width="48" height="58" rx="4" fill="#c0ebdf"/><path d="M-24 0H24"/><text y="-55" stroke="none">C</text></g>
+          </svg>
+          <div class="compare">
+            <div class="switch" role="group" aria-label="Compare results" hidden><button data-state="before" aria-pressed="false">Before</button><button data-state="after" aria-pressed="true">After</button></div>
+            <output data-before="4 slots" data-after="3 slots">3 slots</output>
+          </div>
+        </div>
+      </div>
+      <div class="patch" id="case-pytables" role="tabpanel" aria-labelledby="tab-pytables">
+        <div class="explain">
+          <div class="kicker">PyTables #1459 <a class="stars" href="https://github.com/PyTables/PyTables" aria-label="PyTables · 1.4k GitHub stars"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path stroke-linejoin="round" d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z"/></svg>1.4k</a></div>
+          <h3>Why did 5 × 5 give only 4 pairs?</h3>
+          <p>Two loops over the same five rows shared a cursor. The inner loop took the last four rows, leaving the outer loop with only the first. I gave each iterator its own position and read buffer.</p>
+          <a href="https://github.com/PyTables/PyTables/pull/1459">View merged pull request<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+        </div>
+        <div class="graph">
+          <svg class="pairs" viewBox="0 0 320 205" role="img" aria-label="Each square pairs an outer row with an inner row.">
+            <text x="171" y="15">Inner loop</text><text transform="translate(49 123) rotate(-90)">Outer loop</text>
+            <text x="103" y="38">1</text><text x="73" y="65">1</text><text x="137" y="38">2</text><text x="73" y="97">2</text><text x="171" y="38">3</text><text x="73" y="129">3</text><text x="205" y="38">4</text><text x="73" y="161">4</text><text x="239" y="38">5</text><text x="73" y="193">5</text>
+            <rect x="88" y="46" width="30" height="28" rx="5"/><rect class="kept" x="122" y="46" width="30" height="28" rx="5"/><rect class="kept" x="156" y="46" width="30" height="28" rx="5"/><rect class="kept" x="190" y="46" width="30" height="28" rx="5"/><rect class="kept" x="224" y="46" width="30" height="28" rx="5"/><rect x="88" y="78" width="30" height="28" rx="5"/><rect x="122" y="78" width="30" height="28" rx="5"/><rect x="156" y="78" width="30" height="28" rx="5"/><rect x="190" y="78" width="30" height="28" rx="5"/><rect x="224" y="78" width="30" height="28" rx="5"/><rect x="88" y="110" width="30" height="28" rx="5"/><rect x="122" y="110" width="30" height="28" rx="5"/><rect x="156" y="110" width="30" height="28" rx="5"/><rect x="190" y="110" width="30" height="28" rx="5"/><rect x="224" y="110" width="30" height="28" rx="5"/><rect x="88" y="142" width="30" height="28" rx="5"/><rect x="122" y="142" width="30" height="28" rx="5"/><rect x="156" y="142" width="30" height="28" rx="5"/><rect x="190" y="142" width="30" height="28" rx="5"/><rect x="224" y="142" width="30" height="28" rx="5"/><rect x="88" y="174" width="30" height="28" rx="5"/><rect x="122" y="174" width="30" height="28" rx="5"/><rect x="156" y="174" width="30" height="28" rx="5"/><rect x="190" y="174" width="30" height="28" rx="5"/><rect x="224" y="174" width="30" height="28" rx="5"/>
+          </svg>
+          <div class="compare">
+            <div class="switch" role="group" aria-label="Compare results" hidden><button data-state="before" aria-pressed="false">Before</button><button data-state="after" aria-pressed="true">After</button></div>
+            <output data-before="4 pairs" data-after="25 pairs">25 pairs</output>
+          </div>
+        </div>
+      </div>
+      <div class="patch" id="case-networkit" role="tabpanel" aria-labelledby="tab-networkit">
+        <div class="explain">
+          <div class="kicker">NetworKit #1533 <a class="stars" href="https://github.com/networkit/networkit" aria-label="NetworKit · 891 GitHub stars"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path stroke-linejoin="round" d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z"/></svg>891</a></div>
           <h3>Where did the weights go?</h3>
-          <p>Three edges survived a graph import, but their weights all became zero. I fixed how the importer reads decimals and added regression tests for both import methods.</p>
-          <a class="" href="https://github.com/networkit/networkit/pull/1533">View merged change<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <p>All three edges survived the import, but their weights fell to zero. The importer read decimals as integers. I kept the weights as floating-point values and added regression tests for both import methods.</p>
+          <a href="https://github.com/networkit/networkit/pull/1533">View merged pull request<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
         </div>
         <div class="graph">
           <svg viewBox="0 0 320 180" role="img" aria-label="Three weighted edges">
@@ -1089,12 +1158,12 @@
             <g class="labels" text-anchor="middle"><text x="105" y="91">0.25</text><text x="215" y="91">0.50</text><text x="160" y="152">0.75</text></g>
           </svg>
           <div class="compare">
-            <div class="switch" hidden><button data-state="before" aria-pressed="false">Before</button><button data-state="after" aria-pressed="true">After</button></div>
-            <output id="sum">Total 1.50</output>
+            <div class="switch" role="group" aria-label="Compare results" hidden><button data-state="before" aria-pressed="false">Before</button><button data-state="after" aria-pressed="true">After</button></div>
+            <output id="sum" data-before="Total 0.00" data-after="Total 1.50">Total 1.50</output>
           </div>
         </div>
       </div>
-      <details><summary>5 more merged changes<svg aria-hidden="true" class="icon"><use href="#plus"/></svg></summary><ul><li><a class="" href="https://github.com/PyTables/PyTables/pull/1355">PyTables #1355<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Fixed Table.append so it preserves field values across byte orders and copies the correct rows from strided NumPy views.</p>
+      <details><summary>More merged pull requests<svg aria-hidden="true" class="icon"><use href="#plus"/></svg></summary><ul><li><a class="" href="https://github.com/PyTables/PyTables/pull/1355">PyTables #1355<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Fixed Table.append so it preserves field values across byte orders and copies the correct rows from strided NumPy views.</p>
       <span>Merged</span></li><li><a class="" href="https://github.com/python-quantities/python-quantities/pull/275">python-quantities #275<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Corrected a 1,000× conversion error. One pond, or gram-force, is 0.00980665 newtons.</p>
       <a class="" href="https://github.com/python-quantities/python-quantities/blob/v0.17.0/CHANGES.rst#L14">v0.17.0<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></li><li><a class="" href="https://github.com/h5netcdf/h5netcdf/pull/327">h5netcdf #327<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Fixed a TypeError when reading HDF5 attributes that refer to an object or a region.</p>
       <a class="" href="https://github.com/h5netcdf/h5netcdf/blob/v1.8.3/CHANGELOG.rst#L7">v1.8.3<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a></li><li><a class="" href="https://github.com/Unidata/netcdf4-python/pull/1503">netCDF4-Python #1503<svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><p>Preserved numeric attributes when writing arrays with a byte order different from the host machine’s.</p>
