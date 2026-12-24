@@ -13,7 +13,7 @@
   let active, pending;
   const sleeve=$('#sleeve'), lyric=$('#lyric');
 
-  // The posters remain ordinary links. Attach a silent source only on intent.
+  // The posters remain ordinary links. Load only the silent preview that is about to play.
   function stopClip() {
     clearTimeout(pending);
     if (!active) return;
@@ -32,7 +32,6 @@
     if (!manual && !audio.paused && sleeve.contains(video)) return;
     const request = active = {video,button,manual,once};
     video.muted = true;
-    if (video===hero) video.loop=!touch.matches;
     if (video.closest('#work')) video.loop=!once && !video.hasAttribute('data-feature-clip');
     if (video.getAttribute('src')!==video.dataset.clip) video.src=video.dataset.clip;
     else video.currentTime=0;
@@ -71,7 +70,9 @@
     }
     video.addEventListener('error',()=>{ if(active?.video===video) stopClip(); });
     video.addEventListener('ended',()=>{
-      if (active?.video===video && active.once) stopClip();
+      if (active?.video!==video) return;
+      if (active.once) stopClip();
+      else if (video===hero) video.classList.remove('show');
     });
     offscreen?.observe(video);
   }
@@ -150,6 +151,18 @@
   window.addEventListener('scroll',queueScroll,{passive:true});
   window.addEventListener('resize',queueScroll);
   window.addEventListener('pageshow',queueScroll);
+  // Touch already follows the centered cover. On desktop, start only on
+  // the first visible home view, never over a project link or a prior preview.
+  function openHarbor() {
+    if (document.hidden) {
+      document.addEventListener('visibilitychange',openHarbor,{once:true});
+      return;
+    }
+    if (touch.matches || !allowMotion() || active || landing || hero.hasAttribute('src')) return;
+    if (location.hash && location.hash!=='#top') return;
+    if (inFocus(hero)) preview(hero,null,{once:true});
+  }
+  window.addEventListener('pageshow',openHarbor,{once:true});
   window.addEventListener('pagehide',stopClip);
   touch.addEventListener('change',resetPreviews);
   navigator.connection?.addEventListener?.('change',()=>{
