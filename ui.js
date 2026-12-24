@@ -16,15 +16,16 @@
   // Move the actual cards so keyboard navigation follows the visible ranking.
   const chosen=cards.filter(c=>c.dataset.featured).sort((a,b)=>a.dataset.featured-b.dataset.featured);
   const homes=new Map(chosen.map(c=>[c,c.parentElement]));
-  let current;
+  let current, linked=null;
 
-  function render(choice,query,url) {
+  function render(choice,query,url,target=null) {
     if (!filters.some(f=>f.dataset.filter===choice)) choice='featured';
     const featured=choice==='featured';
     if (featured && current!=='featured') $('#gallery').append(...chosen);
     if (!featured && current==='featured') {
       for(const card of cards) (homes.get(card) || card.parentElement).append(card);
     }
+    const viewChanged=current!==choice;
     current=choice;
     work.classList.toggle('selected',featured);
     heading.textContent=featured ? heading.dataset.selected : heading.dataset.index;
@@ -55,6 +56,13 @@
     alt.searchParams.delete('lang');
     alt.hash=url.hash==='#zh'?'':url.hash;
     language.href=alt.href;
+    if (target!==linked || viewChanged) {
+      linked?.classList.remove('linked');
+      linked?.style.removeProperty('scroll-margin-top');
+      linked=target;
+      linked?.classList.add('linked');
+      work.dispatchEvent(new Event('projectchange'));
+    }
   }
 
   // File previews may disallow history changes to the query string.
@@ -86,9 +94,15 @@
       if(choice!=='featured') url.searchParams.set('category',choice);
     } else if(query && !choice) choice='all';
     if(!choice || choice==='featured') query='';
-    render(choice,query,url);
+    render(choice,query,url,target);
     if (['#research-tools','#notes'].includes(url.hash)) work.scrollIntoView();
-    if (target) target.scrollIntoView();
+    if (target) {
+      // Share the offset with native fragment navigation after layout.
+      const inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      const top=innerHeight*.42-target.offsetHeight/2;
+      target.style.scrollMarginTop=Math.max(12,top-inset)+'px';
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    }
   }
 
   function change(choice,query='',push=false) {
@@ -136,7 +150,7 @@
   if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const reveal=new IntersectionObserver(entries=>{
       for(const entry of entries) if(entry.isIntersecting) {
-        entry.target.classList.add('arriving');
+        if (!entry.target.closest('.linked')) entry.target.classList.add('arriving');
         reveal.unobserve(entry.target);
       }
     });

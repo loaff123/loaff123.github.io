@@ -26,13 +26,14 @@
       button.textContent = t('Preview','预览');
     }
   }
-  function preview(video,button,manual=false) {
+  function preview(video,button,{manual=false,once=false}={}) {
     stopClip();
     if (!video.dataset.clip || document.hidden || document.querySelector('dialog[open]')) return;
     if (!manual && !audio.paused && sleeve.contains(video)) return;
-    const request = active = {video,button,manual};
+    const request = active = {video,button,manual,once};
     video.muted = true;
     if (video===hero) video.loop=!touch.matches;
+    if (video.closest('#work')) video.loop=!once && !video.hasAttribute('data-feature-clip');
     if (video.getAttribute('src')!==video.dataset.clip) video.src=video.dataset.clip;
     else video.currentTime=0;
     video.play().then(()=>{
@@ -62,13 +63,16 @@
     box.addEventListener('pointerleave',event=>{
       if (event.pointerType==='touch') return;
       clearTimeout(pending);
-      if (active?.video===video && !active.manual) stopClip();
+      if (active?.video===video && !active.manual && !active.once) stopClip();
     });
     if (button) {
       button.hidden=!video.dataset.clip;
-      button.addEventListener('click',()=>active?.video===video ? stopClip() : preview(video,button,true));
+      button.addEventListener('click',()=>active?.video===video ? stopClip() : preview(video,button,{manual:true}));
     }
     video.addEventListener('error',()=>{ if(active?.video===video) stopClip(); });
+    video.addEventListener('ended',()=>{
+      if (active?.video===video && active.once) stopClip();
+    });
     offscreen?.observe(video);
   }
   // Touch previews share the hover player. Only the hero and the six large
@@ -76,7 +80,24 @@
   const work=$('#work'), hero=$('.showcase video');
   const featured=all('[data-feature-clip]');
   const touch=matchMedia('(hover: none) and (pointer: coarse)');
-  let scrollFrame, focusClip;
+  let scrollFrame, focusClip, landing, deferredLink;
+  // Keep normal touch previews out of the way until the visitor scrolls on.
+  function inFocus(card) {
+    const box=card.getBoundingClientRect();
+    return box.height && box.bottom>innerHeight*.25 && box.top<innerHeight*.65;
+  }
+  function projectChanged() {
+    resetPreviews();
+    const card=work.querySelector('.linked');
+    landing=card;
+    deferredLink=card && document.hidden;
+    if (deferredLink) return;
+    const video=card?.querySelector('video.preview');
+    if (!video || !allowMotion()) return;
+    pending=setTimeout(()=>{
+      if (landing===card && inFocus(card) && allowMotion()) preview(video,null,{once:true});
+    },300);
+  }
   function centeredClip() {
     if (!touch.matches || !allowMotion() || document.hidden ||
         active?.manual || document.querySelector('dialog[open]')) return null;
@@ -100,6 +121,11 @@
   function followScroll() {
     scrollFrame=0;
     if (!touch.matches) return;
+    if (landing) {
+      if (inFocus(landing)) return;
+      landing=null;
+      if (active?.once) stopClip();
+    }
     const next=centeredClip();
     if (focusClip!==next) {
       if (focusClip && active?.video===focusClip) stopClip();
@@ -130,10 +156,11 @@
     if (navigator.connection.saveData && !active?.manual) stopClip();
   });
   motion.addEventListener('change',resetPreviews);
-  document.addEventListener('visibilitychange',resetPreviews);
-  // Switching views moves the same cards and may not fire pointerleave.
-  new MutationObserver(resetPreviews).observe(work,{attributes:true,attributeFilter:['class']});
-  queueScroll();
+  document.addEventListener('visibilitychange',()=>{
+    if (!document.hidden && deferredLink) projectChanged();
+    else resetPreviews();
+  });
+  work.addEventListener('projectchange',projectChanged);
   document.addEventListener('keydown',e=>{if(e.key==='Escape') stopClip();});
 
   // A single modal for local files and provider players. Always offer a direct link.
@@ -345,6 +372,8 @@
     new IntersectionObserver(([entry])=>{away=!entry.isIntersecting;sync();}).observe($('.transport'));
   }
   select(0);
+  // Selecting an album cancels previews, so handle the incoming link last.
+  projectChanged();
   picker.hidden=false;
   $('.transport').hidden=false;
 })();
